@@ -4,7 +4,7 @@ Ask a question about a public company's annual report and get an answer you can 
 
 "Tenk" (from 10-K, the annual report US companies file with the SEC) is a working name.
 
-Status: released, to run on your own computer. Phases 1 to 6 are done, except the hand check of the model grader and the video. Phase 7, the graph experiment, is not built. The README says what runs today and docs/EVALS.md has the scores.
+Status: released, to run on your own computer. All phases are done, except the hand check of the model grader and the video. The graph experiment ran and stays off: see docs/GRAPH_RESULTS.md. The README says what runs today and docs/EVALS.md has the scores.
 
 ## 1. Product rules
 
@@ -110,7 +110,7 @@ LangChain is used for the model wrappers, so one engine runs on more than one pr
 3. Merge both lists with reciprocal rank fusion and keep the top 8 passages.
 4. Add the main financial statements directly when the plan asks for them.
 
-## 6. Graph experiment (not built)
+## 6. Graph experiment (done, not turned on)
 
 The question: does a knowledge graph improve answers over hybrid search on this data?
 
@@ -260,7 +260,7 @@ tenk/
     tracing/
   evals/         question sets, runner, judge, saved baselines
   tests/
-  docs/          ARCHITECTURE, EVALS
+  docs/          ARCHITECTURE, EVALS, GRAPH_RESULTS
   Dockerfile, compose.yml
 ```
 

@@ -23,6 +23,23 @@ class Plan(BaseModel):
     searches: list[str] = Field(default_factory=list)
 
 
+class AcrossPlan(Plan):
+    names: list[str] = Field(default_factory=list)
+    path: list[
+        Literal[
+            "auditor",
+            "executive",
+            "worked_at",
+            "board",
+            "competitor",
+            "customer",
+            "supplier",
+            "partner",
+            "acquired",
+        ]
+    ] = Field(default_factory=list)
+
+
 class Input(BaseModel):
     name: str
     value: float
@@ -64,6 +81,7 @@ class State(TypedDict, total=False):
     plan: dict[str, Any]
     facts: list[dict[str, Any]]
     passages: list[dict[str, Any]]
+    linked: list[str]
     rounds: int
     analysis: dict[str, Any]
     calculations: list[dict[str, Any]]

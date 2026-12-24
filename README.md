@@ -62,7 +62,7 @@ flowchart LR
 - **The last check uses no model.** Each number in an answer has to appear in a cited source or a calculation. If it does not, the draft goes back once, and after that the answer is withheld.
 - **Traces** are OpenTelemetry spans. Each answer shows its steps, tokens, time and cost.
 
-More in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+More in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). An experiment with a knowledge graph looks promising for questions that link companies, and is not turned on: [docs/GRAPH_RESULTS.md](docs/GRAPH_RESULTS.md).
 
 ## Use it from Claude
 

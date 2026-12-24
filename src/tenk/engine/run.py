@@ -13,12 +13,20 @@ from tenk.engine.models import Model, Usage
 
 
 def answer(
-    question: str, pool: ConnectionPool, model: str, key: str, use_facts: bool = True, graph: Any = None
+    question: str,
+    pool: ConnectionPool,
+    model: str,
+    key: str,
+    use_facts: bool = True,
+    graph: Any = None,
+    across: Any = "off",
 ) -> dict[str, Any]:
     """The result, with usage and time. A clarifying question ends the run with status "needs_reply"."""
     graph = graph or build(InMemorySaver())
     usage = Usage()
-    context = Context(pool=pool, model=Model(model, SecretStr(key)), usage=usage, use_facts=use_facts)
+    context = Context(
+        pool=pool, model=Model(model, SecretStr(key)), usage=usage, use_facts=use_facts, across=across
+    )
     start = time.monotonic()
     config = {"configurable": {"thread_id": uuid.uuid4().hex}}
     state = graph.invoke({"question": question}, config, context=context)

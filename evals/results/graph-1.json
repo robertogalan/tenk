@@ -1,0 +1,89 @@
+{
+  "model": "gemini-3.1-flash-lite",
+  "released": {
+    "links": 8,
+    "ordinary": 18,
+    "errors": 0,
+    "cost_per_question": 0.00301,
+    "median_seconds": 3.8499999999999996,
+    "missed": [
+      "g01",
+      "g02",
+      "g06",
+      "g07",
+      "g08",
+      "g09",
+      "g12",
+      "g13",
+      "g14",
+      "g17",
+      "g19",
+      "g20",
+      "o02",
+      "o15"
+    ]
+  },
+  "search across": {
+    "links": 8,
+    "ordinary": 19,
+    "errors": 0,
+    "cost_per_question": 0.00512,
+    "median_seconds": 4.2,
+    "missed": [
+      "g01",
+      "g02",
+      "g03",
+      "g05",
+      "g08",
+      "g09",
+      "g13",
+      "g15",
+      "g17",
+      "g18",
+      "g19",
+      "g20",
+      "o18"
+    ]
+  },
+  "graph": {
+    "links": 9,
+    "ordinary": 19,
+    "errors": 0,
+    "cost_per_question": 0.00243,
+    "median_seconds": 4.3,
+    "missed": [
+      "g02",
+      "g03",
+      "g05",
+      "g07",
+      "g10",
+      "g11",
+      "g12",
+      "g14",
+      "g16",
+      "g17",
+      "g20",
+      "o18"
+    ]
+  },
+  "graph against released": {
+    "links": {
+      "wins": 6,
+      "losses": 5
+    },
+    "ordinary": {
+      "wins": 2,
+      "losses": 1
+    }
+  },
+  "graph against search across": {
+    "links": {
+      "wins": 7,
+      "losses": 6
+    },
+    "ordinary": {
+      "wins": 0,
+      "losses": 0
+    }
+  }
+}

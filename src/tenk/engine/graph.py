@@ -17,9 +17,10 @@ from tenk.engine import prompts
 from tenk.engine.calc import CalcError, evaluate
 from tenk.engine.models import Model, Usage
 from tenk.engine.numbers import numbers, unsupported
-from tenk.engine.state import Analysis, Draft, Plan, State
+from tenk.engine.state import AcrossPlan, Analysis, Draft, Plan, State
 from tenk.facts.lookup import METRICS, get_fact, year_ends
-from tenk.search.search import Hit, search, statement
+from tenk.graph_links import walk
+from tenk.search.search import Hit, passages, search, statement
 
 MAX_CALLS = 7
 MAX_SEARCH_ROUNDS = 2
@@ -38,6 +39,7 @@ class Context:
     model: Model
     usage: Usage
     use_facts: bool = True
+    across: Literal["off", "search", "graph"] = "off"  # the experiment in docs/GRAPH_RESULTS.md
 
 
 Run = Runtime[Context]
@@ -89,11 +91,14 @@ def plan(state: State, runtime: Run) -> dict:
         f"{ticker}: {name}: {', '.join(map(str, years))}" for ticker, (name, years) in reports.items()
     )
     system = prompts.PLAN.format(catalogue=catalogue, metrics=", ".join(METRICS))
-    made = ask_model(runtime, "plan", Plan, system, state["question"])
+    across = runtime.context.across != "off"
+    if across:
+        system += prompts.ACROSS
+    made = ask_model(runtime, "plan", AcrossPlan if across else Plan, system, state["question"])
     if made.status == "decline":
         return {"plan": made.model_dump(), "result": _refusal(made.message, "declined")}
     targets = [t for t in made.targets if t.ticker in reports]
-    if made.status == "ok" and not targets:
+    if made.status == "ok" and not targets and not (isinstance(made, AcrossPlan) and made.path):
         made.status, made.message = "clarify", "Which company do you mean?"
     if made.status == "clarify" and state["clarifications"] >= 2:
         return {"plan": made.model_dump(), "result": _refusal(made.message, "declined")}
@@ -189,7 +194,20 @@ def find_passages(state: State, runtime: Run) -> dict:
     queries = [state["question"], *made["searches"][:3]]
     with runtime.context.pool.connection() as conn:
         hits = _find(conn, state, queries, made["statements"])
-    return {"passages": _numbered([], hits)}
+        if runtime.context.across == "search" and made.get("path"):
+            latest = [years[max(years)] for _, years in loaded(conn).values()]
+            hits += search(conn, queries, latest, 20)
+        links = walk(conn, made["names"], made["path"]) if runtime.context.across == "graph" else []
+        shown = {h.id: h for h in passages(conn, [link["passage"] for link in links])}
+    numbered = _numbered([], hits)
+    for link in links:
+        hit = shown[link["passage"]]
+        detail = f" ({link['detail']})" if link["detail"] else ""
+        text = f'{link["source"]} | {link["relation"]} | {link["target"]}{detail}\nThe report says: "{link["quote"]}"'
+        entry = {**_passage(hit), "key": f"link:{link['keys']}", "kind": "text", "text": text}
+        numbered.append({"id": f"P{len(numbered) + 1}", **entry})
+    known = {t for link in links for t in link["keys"]}
+    return {"passages": numbered, "linked": sorted(known)}
 
 
 def _numbered(old: list[dict], hits: list[Hit]) -> list[dict]:
@@ -221,6 +239,9 @@ def check_evidence(state: State, runtime: Run) -> dict:
 def search_again(state: State, runtime: Run) -> dict:
     queries = state["analysis"]["searches"][:3] or [state["analysis"]["missing"]]
     with runtime.context.pool.connection() as conn:
+        if state.get("linked"):  # also read the companies the links led to
+            extra = [{"ticker": t, "years": []} for t in loaded(conn) if t in state["linked"]]
+            state = {**state, "plan": {**state["plan"], "targets": [*state["plan"]["targets"], *extra]}}
         hits = _find(conn, state, queries, [])
     return {"passages": _numbered(state["passages"], hits), "rounds": state["rounds"] + 1}
 
