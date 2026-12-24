@@ -1,0 +1,10 @@
+{
+  "questions": 78,
+  "found": {
+    "vector, top 8": 42,
+    "keyword, top 8": 26,
+    "hybrid, top 8": 45,
+    "hybrid, top 15": 53,
+    "hybrid, top 8, plus the three main statements": 66
+  }
+}

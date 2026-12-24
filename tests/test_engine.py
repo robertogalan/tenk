@@ -83,3 +83,15 @@ def test_without_the_facts_lookup(pool, script):
     made = script(Plan=[PLAN], Analysis=[{"enough": True}], Draft=[{"found": False, "answer": "No."}])
     run(pool, use_facts=False)
     assert 'id="F1"' not in made.seen[1][2]
+
+
+def test_a_calculation_can_use_an_earlier_one(pool, script):
+    average = {
+        "label": "Average revenue", "expression": "avg(a, b)",
+        "inputs": [{"name": "a", "value": 1000, "source": "F1"}, {"name": "b", "value": 1200, "source": "F2"}],
+    }  # fmt: skip
+    half = {"label": "Half", "expression": "x / 2", "inputs": [{"name": "x", "value": 1, "source": "C1"}]}
+    drafted = {"found": True, "answer": "Half the average is $550 million.",
+               "claims": [{"text": "Half is $550 million.", "sources": ["C2"]}]}  # fmt: skip
+    script(Plan=[PLAN], Analysis=[{"enough": True, "calculations": [average, half]}], Draft=[drafted])
+    assert run(pool)["status"] == "answered"

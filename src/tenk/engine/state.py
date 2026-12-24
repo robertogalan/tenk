@@ -68,6 +68,7 @@ class State(TypedDict, total=False):
     analysis: dict[str, Any]
     calculations: list[dict[str, Any]]
     calculation_errors: list[str]
+    calculation_tries: int
     draft: dict[str, Any]
     problems: list[str]
     drafts: int

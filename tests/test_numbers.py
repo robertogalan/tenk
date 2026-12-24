@@ -33,3 +33,7 @@ def test_supported(text):
 @pytest.mark.parametrize("text", ["$4,936 million", "5.1 billion", "12.5%", "$7", "in fiscal 2019"])
 def test_not_supported(text):
     assert unsupported(text, ["2022 | Net loss | ($4,935)"], [], "") != []
+
+
+def test_a_year_is_found_inside_a_label():
+    assert unsupported("in fiscal 2022", ["FY2022 report"], [], "") == []

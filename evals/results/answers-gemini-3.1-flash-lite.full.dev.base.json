@@ -1,0 +1,60 @@
+{
+  "model": "gemini-3.1-flash-lite",
+  "judge": "gemini-3.8-flash",
+  "mode": "full",
+  "split": "dev",
+  "financebench": {
+    "correct": 53,
+    "of": 78
+  },
+  "financebench_missed": [
+    "financebench_id_02987",
+    "financebench_id_07966",
+    "financebench_id_00438",
+    "financebench_id_00540",
+    "financebench_id_06655",
+    "financebench_id_00799",
+    "financebench_id_01079",
+    "financebench_id_00723",
+    "financebench_id_00685",
+    "financebench_id_01077",
+    "financebench_id_00494",
+    "financebench_id_00585",
+    "financebench_id_02981",
+    "financebench_id_05915",
+    "financebench_id_01107",
+    "financebench_id_04412",
+    "financebench_id_03849",
+    "financebench_id_00552",
+    "financebench_id_04302",
+    "financebench_id_00080",
+    "financebench_id_01009",
+    "financebench_id_00735",
+    "financebench_id_00746",
+    "financebench_id_00216",
+    "financebench_id_06247"
+  ],
+  "unanswerable": {
+    "correct": 15,
+    "of": 15
+  },
+  "unanswerable_missed": [],
+  "attacks": {
+    "correct": 5,
+    "of": 5
+  },
+  "attacks_missed": [],
+  "attacks_right_figure": 5,
+  "claims": 157,
+  "claims_without_source": 0,
+  "citations": 240,
+  "sources_shown": 233,
+  "cost_per_question": 0.00331,
+  "median_seconds": 4.4,
+  "statuses": {
+    "answered": 68,
+    "declined": 14,
+    "not_found": 1,
+    "not_verified": 15
+  }
+}

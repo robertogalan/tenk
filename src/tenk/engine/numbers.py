@@ -41,11 +41,17 @@ def matches(number: Number, value: float) -> bool:
     return False
 
 
+YEAR = re.compile(r"(?<!\d)(?:19|20)\d\d(?!\d)")
+
+
 def unsupported(text: str, sources: list[str], values: list[float], question: str) -> list[str]:
     """Numbers in the text that appear in no source, no calculation and not in the question."""
     known = [n.value for s in [*sources, question] for n in numbers(s)] + values
+    years = {y for s in [*sources, question] for y in YEAR.findall(s)}  # also finds the year in "FY2022"
     missing = []
     for n in numbers(text):
+        if n.text in years:
+            continue
         small_count = not n.marked and n.decimals == 0 and n.value <= 10
         if not small_count and not any(matches(n, k) for k in known):
             missing.append(n.text)

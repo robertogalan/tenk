@@ -20,8 +20,8 @@ jobs:
         ports: ["5544:5432"]
         options: --health-cmd "pg_isready -U tenk" --health-interval 2s --health-retries 30
     steps:
-      - uses: actions/checkout@v5
-      - uses: astral-sh/setup-uv@v7
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
       - run: uv sync --frozen
       - run: uv run ruff check .
       - run: uv run ruff format --check .
@@ -32,6 +32,6 @@ jobs:
   image:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - run: docker build -t tenk .
       - run: docker run --rm tenk tenk --help

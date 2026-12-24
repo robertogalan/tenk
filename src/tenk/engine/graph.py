@@ -2,6 +2,7 @@
 
 from collections.abc import Callable
 from dataclasses import asdict, dataclass
+from datetime import date
 from typing import Any, Literal
 
 import psycopg
@@ -166,6 +167,7 @@ def _passage(hit: Hit) -> dict:
         + (f", {hit.heading[:120]}" if hit.heading else ""),
         "text": hit.body,
         "url": hit.url,
+        "period": f"{date.fromisoformat(hit.period_end):%B %-d, %Y}",
     }
 
 
@@ -203,7 +205,8 @@ def _numbered(old: list[dict], hits: list[Hit]) -> list[dict]:
 def _sources(state: State, *extra: str) -> str:
     parts = [f"<question>\n{state['question']}\n</question>"]
     for s in [*state.get("facts", []), *state.get("passages", [])]:
-        parts.append(f'<source id="{s["id"]}" from="{s["title"]}">\n{s["text"]}\n</source>')
+        ended = f' year-ended="{s["period"]}"' if "period" in s else ""
+        parts.append(f'<source id="{s["id"]}" from="{s["title"]}"{ended}>\n{s["text"]}\n</source>')
     return "\n\n".join([*parts, *extra])
 
 
@@ -230,6 +233,11 @@ def calculate(state: State, runtime: Run) -> dict:
         values: dict[str, float] = {}
         try:
             for item in calc["inputs"]:
+                earlier = next((c for c in done if item["source"] in (c["id"], c["title"])), None)
+                if earlier:  # take our own result, not the number the model wrote down
+                    values[item["name"]], item["source"] = earlier["value"], earlier["id"]
+                    item["value"] = earlier["value"]
+                    continue
                 source = sources.get(item["source"])
                 if source is None:
                     raise CalcError(f"source {item['source']} does not exist")
@@ -254,7 +262,11 @@ def calculate(state: State, runtime: Run) -> dict:
                 "url": None,
             }
         )
-    return {"calculations": done, "calculation_errors": errors}
+    return {
+        "calculations": done,
+        "calculation_errors": errors,
+        "calculation_tries": state.get("calculation_tries", 0) + 1,
+    }
 
 
 def draft(state: State, runtime: Run) -> dict:
@@ -273,7 +285,8 @@ def _support(ids: list[str], sources: dict[str, dict]) -> tuple[list[str], list[
     for key in ids:
         wanted |= set(sources[key].get("sources", [])) if key in sources else set()
     picked = [sources[k] for k in wanted if k in sources]
-    return [s["text"] for s in picked], [s["value"] for s in picked if "value" in s]
+    texts = [f"{s['title']} {s.get('period', '')}\n{s['text']}" for s in picked]
+    return texts, [s["value"] for s in picked if "value" in s]
 
 
 def verify(state: State, runtime: Run) -> dict:
@@ -297,10 +310,20 @@ def verify(state: State, runtime: Run) -> dict:
             problems.append(f'{", ".join(loose)} is not in {", ".join(claim["sources"])}: "{claim["text"]}"')
         else:
             good.append(claim)
-    cited = list(dict.fromkeys(s for c in good for s in c["sources"]))
-    texts, values = _support(cited, sources)
     headline = " ".join(filter(None, [made["answer"], made["value"]]))
-    loose = unsupported(headline, texts, values, state["question"])
+
+    def missing() -> tuple[list[str], list[str]]:
+        ids = list(dict.fromkeys(s for c in good for s in c["sources"]))
+        return ids, unsupported(headline, *_support(ids, sources), state["question"])
+
+    cited, loose = missing()
+    for calc in state["calculations"]:  # a result used in the answer but left out of the claims
+        if loose and calc["id"] not in cited:
+            if len(unsupported(headline, *_support([*cited, calc["id"]], sources), state["question"])) < len(
+                loose
+            ):
+                good.append({"text": calc["text"].split("\n")[0], "sources": [calc["id"]]})
+                cited, loose = missing()
     if loose:
         problems.append(f"The answer uses {', '.join(loose)}, which no claim supports")
     if not good:
@@ -351,7 +374,7 @@ def after_check(state: State, runtime: Run) -> Literal["search_again", "calculat
 
 
 def after_calculate(state: State, runtime: Run) -> Literal["fix_calculation", "draft"]:
-    first_failure = state["calculation_errors"] and not state["calculations"]
+    first_failure = state["calculation_errors"] and state["calculation_tries"] == 1
     return "fix_calculation" if first_failure and runtime.context.usage.calls < MAX_CALLS - 3 else "draft"
 
 
