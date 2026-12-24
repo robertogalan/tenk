@@ -1,0 +1,25 @@
+{
+  "model": "gemini-3.1-flash-lite",
+  "judge": "gemini-3.8-flash",
+  "mode": "full",
+  "split": "held-out",
+  "financebench": {
+    "correct": 30,
+    "of": 34
+  },
+  "financebench_missed": [
+    "financebench_id_00917",
+    "financebench_id_00790",
+    "financebench_id_04458",
+    "financebench_id_02416"
+  ],
+  "claims": 99,
+  "claims_without_source": 0,
+  "citations": 143,
+  "sources_shown": 133,
+  "cost_per_question": 0.0036,
+  "median_seconds": 4.4,
+  "statuses": {
+    "answered": 34
+  }
+}

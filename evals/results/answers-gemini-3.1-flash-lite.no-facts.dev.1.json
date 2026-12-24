@@ -1,0 +1,30 @@
+{
+  "model": "gemini-3.1-flash-lite",
+  "judge": "gemini-3.8-flash",
+  "mode": "no-facts",
+  "split": "dev",
+  "financebench": {
+    "correct": 69,
+    "of": 78
+  },
+  "financebench_missed": [
+    "financebench_id_00499",
+    "financebench_id_00540",
+    "financebench_id_10420",
+    "financebench_id_01079",
+    "financebench_id_00685",
+    "financebench_id_00494",
+    "financebench_id_00585",
+    "financebench_id_00080",
+    "financebench_id_00216"
+  ],
+  "claims": 197,
+  "claims_without_source": 0,
+  "citations": 255,
+  "sources_shown": 245,
+  "cost_per_question": 0.00353,
+  "median_seconds": 4.8,
+  "statuses": {
+    "answered": 78
+  }
+}

@@ -4,7 +4,7 @@ Ask a question about a public company's annual report and get an answer you can 
 
 "Tenk" (from 10-K, the annual report US companies file with the SEC) is a working name.
 
-Status: phase 1 done. See the README for what runs today.
+Status: released, to run on your own computer. Phases 1 to 6 are done, except the hand check of the model grader and the video. Phase 7, the graph experiment, is not built. The README says what runs today and docs/EVALS.md has the scores.
 
 ## 1. Product rules
 
@@ -14,7 +14,7 @@ Status: phase 1 done. See the README for what runs today.
 4. Every quality claim in the README comes from a committed eval run that anyone can repeat.
 5. No predictions and no investment advice.
 6. Bring your own key (BYOK). Visitors use their own model API key, and the server never stores it. Without a key, search, reported figures and recorded answers still work.
-7. Runs on one small server with Docker.
+7. Runs on your own computer with Docker.
 8. Written from scratch, using public data only.
 
 ## 2. Scope
@@ -88,7 +88,7 @@ question
 
 | Node | Model? | Job |
 |---|---|---|
-| guard | No | Length limits, rate limit, key present |
+| guard | No | Length limit |
 | plan | Yes | Structured output: question type, companies, periods, metrics, search queries. Marks predictions and advice as declined |
 | ask | No | LangGraph `interrupt` with a clear question. The run resumes from its checkpoint |
 | facts lookup | No | Typed query over the facts table. The model never writes SQL |
@@ -103,16 +103,14 @@ What LangGraph is used for: branches, parallel lookup and search, bounded loops,
 
 LangChain is used for the model wrappers, so one engine runs on more than one provider, and for structured output. Search, prompts and evals are plain Python, so each part can be read and tested by itself.
 
-A file, `docs/WHY_LANGGRAPH.md`, records what it made easier, what it made harder, and when a plain function would do.
-
 ## 5. Search
 
 1. Vector search: pgvector with a small embedding model that runs on the server's CPU through `fastembed`. No embedding bill.
 2. Keyword search: Postgres full-text search. It catches exact names and terms that embeddings miss.
 3. Merge both lists with reciprocal rank fusion and keep the top 8 passages.
-4. Reranker: a small CPU model, tested as an experiment. It stays only if the evals show a gain worth its latency.
+4. Add the main financial statements directly when the plan asks for them.
 
-## 6. Graph experiment
+## 6. Graph experiment (not built)
 
 The question: does a knowledge graph improve answers over hybrid search on this data?
 
@@ -142,7 +140,7 @@ Rules:
 - **Memory check.** The questions are public and mostly about 2022 and 2023, so a model may already know some answers. Every model is also run with no documents. Both scores are published, and the gap is what Tenk adds.
 - **Two runs.** Once with the facts lookup on and once with it off, so search quality is visible by itself.
 - **Holdout.** A fixed 78 questions for development and 34 held out for the release.
-- **Judge check.** 20 judged answers are graded by hand, and the agreement rate is published.
+- **Judge check (still to do).** 20 judged answers are graded by hand, and the agreement rate is published.
 - 112 questions is a small set. Differences of a few answers are treated as noise.
 - Scores are published per provider and model. A model without a published score is marked untested in the page.
 
@@ -158,14 +156,14 @@ Release targets:
 In CI:
 
 - Every pull request: unit tests, facts tests and search tests on a small fixture database. No model calls and no FinanceBench data.
-- On a label only the owner can set, and before each release: the model evals, using the owner's key from a repo secret. Pull requests from forks never get it. A drop of more than 5 correct answers from the saved baseline fails the build.
+- The model evals run by hand before a release. CI checks the committed results: a drop of more than 3 correct answers fails the build.
 
 ## 8. Tracing and cost
 
 - OpenTelemetry spans for each node, model call, search and query.
 - Spans go to Postgres. Any OTLP tool can be connected through an environment variable.
 - Each answer has a "How this was answered" view: steps, passages found, passages used, tokens, cost and time.
-- A public `/stats` page shows question count, median and p95 latency, cost per answer, decline rate and latest eval scores. It never shows question text.
+- `GET /api/stats` returns question count, median and p95 latency, and cost per answer.
 
 ## 9. API and MCP
 
@@ -185,19 +183,19 @@ MCP (FastMCP, streamable HTTP at `/mcp`): `search_filings`, `get_fact`, `calcula
 
 Access:
 
-- The web page needs no login and is rate limited by IP.
-- MCP uses OAuth with GitHub as identity provider and PKCE.
+- The web page needs no login, because it runs on the user's computer.
+- MCP needs no sign-in locally. For a shared server it uses OAuth with GitHub as identity provider and PKCE.
 - Two scopes: `filings:read` for search, facts and calculations, and `filings:write` for `refresh_company`, which downloads and reloads data. Every signed-in user gets `filings:read`. Only the owner gets `filings:write`.
 - Tests prove that a read token is refused on `refresh_company`, and that expired and forged tokens fail.
-- To confirm in phase 5: that FastMCP can issue these app-level scopes with GitHub sign-in. If it cannot, a per-user permission table enforces the same rule and the docs describe it that way.
+- GitHub proves who the person is, and Tenk replaces GitHub's scopes with its own.
 
 ### Model keys (BYOK)
 
 - Providers: Anthropic first, Google Gemini second. Gemini has a free tier, so a visitor can try Tenk without paying. The page notes that free tiers may have different data terms.
-- The browser keeps the key in `sessionStorage`, so it is gone when the tab closes. It is sent over HTTPS with each question.
+- The browser keeps the key in `sessionStorage`, so it is gone when the tab closes. It is sent with each question.
 - The server holds the key in memory for that request only. It is never written to the database, LangGraph checkpoints, traces, logs or error messages.
 - The key travels outside the graph state, because the checkpointer saves the state.
-- nginx and the app do not log request headers. Provider errors are cleaned before they are shown or stored.
+- The app does not log request headers. Provider errors are cleaned before they are shown or stored.
 - A strict content security policy, with no third-party scripts on the page.
 - The page advises using a separate key with a low spending limit.
 - A test sends a marker key through a normal run, a paused run and a failed run, then searches the database, logs and traces for it. One match fails the build.
@@ -207,22 +205,19 @@ Access:
 
 - Filing text is untrusted. It is passed as marked data, and the model that reads it has no tools.
 - The model cannot run SQL, code or web requests.
-- Limits per question: 2 search rewrites, 1 redraft, 6 model calls, 60 seconds.
-- Spend: the visitor pays their own provider. The page shows an estimate before the first question and the measured cost after each one. The per-question limits above stop a runaway bill.
-- Only the plan, answer, sources and metrics are stored. Question text is deleted after 30 days, and the page says so.
+- Limits per question: 2 more searches, 1 redraft, 7 model calls.
+- Spend: the visitor pays their own provider. The page shows the measured cost of each answer. The per-question limits above stop a runaway bill.
+- Only the plan, answer, sources and metrics are stored. They stay in the local database.
 
 ## 11. Cost
 
 | Item | Cost |
 |---|---|
-| Server | Already paid |
 | SEC data, embeddings, database, CI on a public repo | Free |
-| One question | About $0.0025, paid by the visitor |
-| Full model eval, 132 questions, one pass | About $0.35, paid by the owner |
+| One question | $0.003 to $0.004, measured |
+| Development eval, 98 questions with grading | About $0.40, measured |
 
-Based on Claude Haiku 5.5 at $0.10 per million input tokens and $0.50 output, and about 18,000 input and 1,100 output tokens per question. The prices come from third-party price pages, so confirm them on Anthropic's own page. Phase 3 replaces the estimate with measured cost.
-
-The owner's key is used only for evals and for recording the example answers, with a $10 monthly limit on the account. It is never on the public server. The graph experiment also uses it to extract entities.
+Measured with Gemini 3.1 Flash-Lite.
 
 ## 12. Stack
 
@@ -238,23 +233,18 @@ The owner's key is used only for evals and for recording the example answers, wi
 | Tracing | OpenTelemetry |
 | Web page | One server-rendered page with a little plain JavaScript |
 | Packaging | Docker, Docker Compose |
-| CI/CD | GitHub Actions, images on GHCR |
+| CI | GitHub Actions |
 
 Exact versions are pinned in `uv.lock`.
 
-## 13. Deployment on the VPS
+## 13. Running it
 
-Checked on the server: 6 cores, 15 GB RAM with 14 GB available, 101 GB free disk, Docker 29.1.3 and nginx 1.18. The Docker Compose plugin is missing and must be installed.
+There is no hosted version. Docker Compose starts two containers, `app` and `db`, and only this computer can reach them.
 
-- Two containers: `app` and `db`. Ingestion runs as a one-off job from the app image.
-- The app listens on `127.0.0.1:8090` only. The database publishes no port. Docker can bypass the firewall for published ports, so this matters.
-- nginx serves it over HTTPS on a subdomain, `tenk.robertogalan.com` by default.
-- Memory limits: 3 GB for the app and 2 GB for the database. Other live services share this server and must not be affected.
-- Containers run as a non-root user with a read-only filesystem where possible.
-- Release: CI builds and pushes the image, then connects with an SSH key that can run one deploy script and nothing else. The script starts the new version, checks `/health`, and returns to the previous image if it fails.
-- All data can be rebuilt with one command, so only the permissions and stats tables are backed up.
-
-The same image runs on any cloud with Docker and Postgres.
+- The container runs without root and with a read-only file system.
+- The server refuses unknown host names, so another website cannot reach it through the browser.
+- All data can be rebuilt with `tenk ingest`.
+- GitHub sign-in for MCP is built and tested with a stand-in for GitHub. It is off unless configured, and has not been run against a real GitHub OAuth app.
 
 ## 14. Repo
 
@@ -270,11 +260,11 @@ tenk/
     tracing/
   evals/         question sets, runner, judge, saved baselines
   tests/
-  docs/          ARCHITECTURE, EVALS, WHY_LANGGRAPH, GRAPH_RESULTS
-  deploy/        Dockerfile, compose.yml, nginx.conf, deploy.sh
+  docs/          ARCHITECTURE, EVALS
+  Dockerfile, compose.yml
 ```
 
-License: MIT. The README opens with a screenshot, the live link, the eval table and a three-command local start.
+License: MIT. The README opens with a screenshot, a short local start and the eval table.
 
 ## 15. Build order
 
@@ -285,7 +275,7 @@ Each phase ends with something that runs. The next one starts only when its chec
 | 1. Data | Ingest AMD, Boeing and American Express for 2022, both kinds of data | A script finds the evidence for their FinanceBench questions in the passages, and re-running changes nothing |
 | 2. Evals and search | All 64 filings, FinanceBench runner, synthetic sets, hybrid search | A search baseline is committed, with vector, keyword and merged results compared |
 | 3. Engine | The LangGraph flow, verify step, cost tracking | Development sets run end to end with real scores and cost |
-| 4. Public | Web page, BYOK, Gemini, recorded examples, tracing view, Docker, deploy, latest filings | The live link answers all six question types with a visitor's key, shows recorded answers without one, and the key leak test passes |
+| 4. Public | Web page, BYOK, Gemini, recorded examples, tracing view, Docker, latest filings | A local start answers all six question types with a visitor's key, shows recorded answers without one, and the key leak test passes |
 | 5. MCP | MCP server, OAuth, scopes | Claude connects and answers with sources, and the refusal tests pass |
 | 6. Release | Held-out evals, README, short video | Targets in section 7 are met, or the README states which are not |
 | 7. Graph | The experiment in section 6 | Results published, whichever way they go |
@@ -301,12 +291,4 @@ Phase 4 is already worth showing. If work stops there, the project still stands.
 | CPU embedding is slow | It runs once per filing. Measure it in phase 1 before loading all 64 |
 | A visitor's key leaks | Never stored, and the leak test in section 9 runs in CI |
 | Visitors leave because they have no key | Recorded answers, search and figures work without one, and Gemini has a free tier |
-| Abuse of the public page | IP limits. There is no server key to drain |
 | Scope grows | Anything not in section 2 waits until phase 6 is done |
-
-## 17. Decisions to confirm
-
-1. Name: Tenk. Availability has not been checked.
-2. Address: `tenk.robertogalan.com`, which needs a DNS record.
-3. An Anthropic API key with a $10 monthly limit, for evals and recorded examples only.
-4. Installing the Docker Compose plugin on the server.

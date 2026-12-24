@@ -1,1 +1,1064 @@
-[]
+[
+ {
+  "id": "0bea14aa5dd344828d6658fd21717de0",
+  "question": "How did Boeing's gross margin change in fiscal 2022?",
+  "model": "gemini-3.1-flash-lite",
+  "status": "answered",
+  "usage": {
+   "cost": 0.003864,
+   "calls": 3,
+   "input_tokens": 9550,
+   "output_tokens": 984
+  },
+  "ms": 6322,
+  "value": "0.41%",
+  "answer": "Boeing's gross margin increased by 0.41 percentage points in fiscal 2022 compared to the previous year.",
+  "claims": [
+   {
+    "text": "Boeing's gross margin for fiscal 2022 was 5.26%.",
+    "sources": [
+     "C1"
+    ]
+   },
+   {
+    "text": "Boeing's gross margin for fiscal 2021 was 4.84%.",
+    "sources": [
+     "C2"
+    ]
+   },
+   {
+    "text": "The change in gross margin between 2021 and 2022 was 0.41%.",
+    "sources": [
+     "C3"
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "id": "P1",
+    "url": "https://www.sec.gov/Archives/edgar/data/12927/000001292723000007/ba-20221231.htm",
+    "kind": "table",
+    "text": "The Boeing Company and Subsidiaries\nConsolidated Statements of Operations\n(Dollars in millions, except per share data)\nYears ended December 31, | 2022 | 2021 | 2020\nSales of products | $55,893 | $51,386 | $47,142\nSales of services | 10,715 | 10,900 | 11,016\nTotal revenues | 66,608 | 62,286 | 58,158\nCost of products | (53,969) | (49,954) | (54,568)\nCost of services | (9,109) | (9,283) | (9,232)\nBoeing Capital interest expense | (28) | (32) | (43)\nTotal costs and expenses | (63,106) | (59,269) | (63,843)\n3,502 | 3,017 | (5,685)\n(Loss)/income from operating investments, net | (16) | 210 | 9\nGeneral and administrative expense | (4,187) | (4,157) | (4,817)\nResearch and development expense, net | (2,852) | (2,249) | (2,476)\nGain on dispositions, net | 6 | 277 | 202\nLoss from operations | (3,547) | (2,902) | (12,767)\nOther income, net | 1,058 | 551 | 447\nInterest and debt expense | (2,533) | (2,682) | (2,156)\nLoss before income taxes | (5,022) | (5,033) | (14,476)\nIncome tax (expense)/benefit | (31) | 743 | 2,535\nNet loss | (5,053) | (4,290) | (11,941)\nLess: net loss attributable to noncontrolling interest | (118) | (88) | (68)\nNet loss attributable to Boeing Shareholders | ($4,935) | ($4,202) | ($11,873)\nBasic loss per share | ($8.30) | ($7.15) | ($20.88)\nDiluted loss per share | ($8.30) | ($7.15) | ($20.88)",
+    "title": "Boeing, fiscal 2022 report, Item 8, Consolidated Statements of Operations",
+    "period": "December 31, 2022"
+   },
+   {
+    "id": "C1",
+    "url": null,
+    "kind": "calculation",
+    "text": "Gross margin FY2022 = 5.26%\n(gross_profit_2022 / revenue_2022) * 100\ngross_profit_2022 = 3,502 (P1), revenue_2022 = 66,608 (P1)",
+    "title": "Gross margin FY2022",
+    "value": 5.257626711506125,
+    "sources": [
+     "P1"
+    ]
+   },
+   {
+    "id": "C2",
+    "url": null,
+    "kind": "calculation",
+    "text": "Gross margin FY2021 = 4.84%\n(gross_profit_2021 / revenue_2021) * 100\ngross_profit_2021 = 3,017 (P1), revenue_2021 = 62,286 (P1)",
+    "title": "Gross margin FY2021",
+    "value": 4.8437851202517415,
+    "sources": [
+     "P1"
+    ]
+   },
+   {
+    "id": "C3",
+    "url": null,
+    "kind": "calculation",
+    "text": "Change in gross margin = 0.41%\ngm_2022 - gm_2021\ngm_2022 = 5.257626712 (C1), gm_2021 = 4.84378512 (C2)",
+    "title": "Change in gross margin",
+    "value": 0.4138415912543838,
+    "sources": [
+     "C1",
+     "C2"
+    ]
+   }
+  ],
+  "dropped_claims": 0,
+  "spans": [
+   {
+    "id": "3acc1dfb2639b921",
+    "parent": null,
+    "name": "question",
+    "at": 0.0,
+    "ms": 6321.6,
+    "attributes": {
+     "run": "0bea14aa5dd344828d6658fd21717de0",
+     "model": "gemini-3.1-flash-lite"
+    }
+   },
+   {
+    "id": "310abb46c05682fe",
+    "parent": "3acc1dfb2639b921",
+    "name": "guard",
+    "at": 4.9,
+    "ms": 0.0,
+    "attributes": {}
+   },
+   {
+    "id": "ed0aaa21f10cad3c",
+    "parent": "3acc1dfb2639b921",
+    "name": "plan",
+    "at": 7.2,
+    "ms": 2423.6,
+    "attributes": {}
+   },
+   {
+    "id": "692264a575d551a5",
+    "parent": "ed0aaa21f10cad3c",
+    "name": "model:plan",
+    "at": 8.3,
+    "ms": 2420.7,
+    "attributes": {
+     "model": "gemini-3.1-flash-lite",
+     "tokens.input": 1231,
+     "tokens.output": 300
+    }
+   },
+   {
+    "id": "9b1ef1ecffdff277",
+    "parent": "3acc1dfb2639b921",
+    "name": "find_passages",
+    "at": 2432.8,
+    "ms": 194.1,
+    "attributes": {}
+   },
+   {
+    "id": "afd6fc08f9ffda69",
+    "parent": "3acc1dfb2639b921",
+    "name": "look_up_figures",
+    "at": 2433.1,
+    "ms": 30.7,
+    "attributes": {}
+   },
+   {
+    "id": "5c807412dc85bcea",
+    "parent": "3acc1dfb2639b921",
+    "name": "check_evidence",
+    "at": 2629.3,
+    "ms": 1682.7,
+    "attributes": {}
+   },
+   {
+    "id": "07e6ba75938166f1",
+    "parent": "5c807412dc85bcea",
+    "name": "model:check evidence",
+    "at": 2629.4,
+    "ms": 1680.8,
+    "attributes": {
+     "model": "gemini-3.1-flash-lite",
+     "tokens.input": 4118,
+     "tokens.output": 471
+    }
+   },
+   {
+    "id": "56c17e3ecc2613ce",
+    "parent": "3acc1dfb2639b921",
+    "name": "calculate",
+    "at": 4313.7,
+    "ms": 1.0,
+    "attributes": {}
+   },
+   {
+    "id": "307404e5b2d34308",
+    "parent": "3acc1dfb2639b921",
+    "name": "draft",
+    "at": 4317.5,
+    "ms": 1996.1,
+    "attributes": {}
+   },
+   {
+    "id": "608d62c678c56f09",
+    "parent": "307404e5b2d34308",
+    "name": "model:draft",
+    "at": 4317.5,
+    "ms": 1994.6,
+    "attributes": {
+     "model": "gemini-3.1-flash-lite",
+     "tokens.input": 4201,
+     "tokens.output": 213
+    }
+   },
+   {
+    "id": "195ec5d0071889fe",
+    "parent": "3acc1dfb2639b921",
+    "name": "verify",
+    "at": 6315.1,
+    "ms": 1.2,
+    "attributes": {}
+   }
+  ]
+ },
+ {
+  "id": "53619871f5c74aa4ac0cd1c7a855e7df",
+  "question": "What was Apple's net income in fiscal 2026, and how much did it grow from 2025?",
+  "model": "gemini-3.1-flash-lite",
+  "status": "answered",
+  "usage": {
+   "cost": 0.002819,
+   "calls": 3,
+   "input_tokens": 7743,
+   "output_tokens": 589
+  },
+  "ms": 3572,
+  "value": "20,165 million USD",
+  "answer": "Apple's net income in fiscal 2026 was 132,175 million USD, which represents an increase of 20,165 million USD from fiscal 2025.",
+  "claims": [
+   {
+    "text": "Apple's net income for fiscal 2026 was 132,175 million USD.",
+    "sources": [
+     "P1",
+     "F1"
+    ]
+   },
+   {
+    "text": "Apple's net income for fiscal 2025 was 112,010 million USD.",
+    "sources": [
+     "P1",
+     "F2"
+    ]
+   },
+   {
+    "text": "The growth in net income from 2025 to 2026 was 20,165 million USD.",
+    "sources": [
+     "C1"
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "id": "F1",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+    "kind": "figure",
+    "text": "AAPL net_income for fiscal 2026 (year ended 2026-09-26): 132,175 million USD. Reported as NetIncomeLoss.",
+    "title": "AAPL net income, fiscal 2026",
+    "value": 132175.0
+   },
+   {
+    "id": "F2",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+    "kind": "figure",
+    "text": "AAPL net_income for fiscal 2025 (year ended 2025-09-27): 112,010 million USD. Reported as NetIncomeLoss.",
+    "title": "AAPL net income, fiscal 2025",
+    "value": 112010.0
+   },
+   {
+    "id": "P1",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+    "kind": "table",
+    "text": "(In millions, except number of shares, which are reflected in thousands, and per-share amounts)\nYears Ended\nSeptember 26, 2026 | September 27, 2025 | September 28, 2024\nNet sales:\nProducts | $355,533 | $307,003 | $294,866\nServices | 123,301 | 109,158 | 96,169\nTotal net sales | 478,834 | 416,161 | 391,035\nCost of sales:\nProducts | 215,874 | 194,116 | 185,233\nServices | 29,358 | 26,844 | 25,119\nTotal cost of sales | 245,232 | 220,960 | 210,352\nGross margin | 233,602 | 195,201 | 180,683\nOperating expenses:\nResearch and development | 45,765 | 34,550 | 31,370\nSelling, general and administrative | 29,774 | 27,601 | 26,097\nTotal operating expenses | 75,539 | 62,151 | 57,467\nOperating income | 158,063 | 133,050 | 123,216\nOther income/(expense), net | 1,174 | (321) | 269\nIncome before provision for income taxes | 159,237 | 132,729 | 123,485\nProvision for income taxes | 27,062 | 20,719 | 29,749\nNet income | $132,175 | $112,010 | $93,736\nEarnings per share:\nBasic | $9.01 | $7.49 | $6.11\nDiluted | $8.98 | $7.46 | $6.08\nShares used in computing earnings per share:\nBasic | 14,661,935 | 14,948,500 | 15,343,783\nDiluted | 14,720,306 | 15,004,697 | 15,408,095",
+    "title": "Apple, fiscal 2026 report, Item 8, CONSOLIDATED STATEMENTS OF OPERATIONS",
+    "period": "September 26, 2026"
+   },
+   {
+    "id": "C1",
+    "url": null,
+    "kind": "calculation",
+    "text": "Net income growth 2026 = 20,165.00 USD millions\nnet_income_2026 - net_income_2025\nnet_income_2026 = 132,175 (P1), net_income_2025 = 112,010 (P1)",
+    "title": "Net income growth 2026",
+    "value": 20165.0,
+    "sources": [
+     "P1"
+    ]
+   }
+  ],
+  "dropped_claims": 0,
+  "spans": [
+   {
+    "id": "cb2bd588c9adbb01",
+    "parent": null,
+    "name": "question",
+    "at": 0.0,
+    "ms": 3571.5,
+    "attributes": {
+     "run": "53619871f5c74aa4ac0cd1c7a855e7df",
+     "model": "gemini-3.1-flash-lite"
+    }
+   },
+   {
+    "id": "46883ed21302b537",
+    "parent": "cb2bd588c9adbb01",
+    "name": "guard",
+    "at": 2.1,
+    "ms": 0.0,
+    "attributes": {}
+   },
+   {
+    "id": "9e3af5b54dc233b3",
+    "parent": "cb2bd588c9adbb01",
+    "name": "plan",
+    "at": 3.7,
+    "ms": 1129.8,
+    "attributes": {}
+   },
+   {
+    "id": "7541020b1c5319a5",
+    "parent": "9e3af5b54dc233b3",
+    "name": "model:plan",
+    "at": 4.8,
+    "ms": 1127.2,
+    "attributes": {
+     "model": "gemini-3.1-flash-lite",
+     "tokens.input": 1243,
+     "tokens.output": 166
+    }
+   },
+   {
+    "id": "b67e27cc9692c11f",
+    "parent": "cb2bd588c9adbb01",
+    "name": "find_passages",
+    "at": 1135.6,
+    "ms": 21.0,
+    "attributes": {}
+   },
+   {
+    "id": "70f8ecddf0125c1b",
+    "parent": "cb2bd588c9adbb01",
+    "name": "look_up_figures",
+    "at": 1135.8,
+    "ms": 5.9,
+    "attributes": {}
+   },
+   {
+    "id": "4e5587e08ee3ac27",
+    "parent": "cb2bd588c9adbb01",
+    "name": "check_evidence",
+    "at": 1158.6,
+    "ms": 992.1,
+    "attributes": {}
+   },
+   {
+    "id": "57e47300a956fe9a",
+    "parent": "4e5587e08ee3ac27",
+    "name": "model:check evidence",
+    "at": 1158.7,
+    "ms": 990.5,
+    "attributes": {
+     "model": "gemini-3.1-flash-lite",
+     "tokens.input": 3295,
+     "tokens.output": 168
+    }
+   },
+   {
+    "id": "f3e4a753a2d18b8f",
+    "parent": "cb2bd588c9adbb01",
+    "name": "calculate",
+    "at": 2152.3,
+    "ms": 0.4,
+    "attributes": {}
+   },
+   {
+    "id": "7b418eda310f035a",
+    "parent": "cb2bd588c9adbb01",
+    "name": "draft",
+    "at": 2155.8,
+    "ms": 1408.5,
+    "attributes": {}
+   },
+   {
+    "id": "8d7cfdfe340f2ad3",
+    "parent": "7b418eda310f035a",
+    "name": "model:draft",
+    "at": 2155.8,
+    "ms": 1406.9,
+    "attributes": {
+     "model": "gemini-3.1-flash-lite",
+     "tokens.input": 3205,
+     "tokens.output": 255
+    }
+   },
+   {
+    "id": "4972d9c04e4e7b69",
+    "parent": "cb2bd588c9adbb01",
+    "name": "verify",
+    "at": 3565.7,
+    "ms": 1.0,
+    "attributes": {}
+   }
+  ]
+ },
+ {
+  "id": "c017d783d8904884a94685d341c0659f",
+  "question": "Which spent more on R&D as a share of revenue in fiscal 2025: AMD, Adobe or Microsoft?",
+  "model": "gemini-3.1-flash-lite",
+  "status": "answered",
+  "usage": {
+   "cost": 0.005283,
+   "calls": 3,
+   "input_tokens": 14017,
+   "output_tokens": 1186
+  },
+  "ms": 5529,
+  "value": "23.36%",
+  "answer": "AMD spent the most on research and development as a share of revenue in fiscal 2025 at 23.36%, followed by Adobe at 18.07% and Microsoft at 11.53%.",
+  "claims": [
+   {
+    "text": "AMD research and development expense was 8,091 million USD and revenue was 34,639 million USD for fiscal 2025.",
+    "sources": [
+     "P1"
+    ]
+   },
+   {
+    "text": "Adobe research and development expense was 4,294 million USD and revenue was 23,769 million USD for fiscal 2025.",
+    "sources": [
+     "P5"
+    ]
+   },
+   {
+    "text": "Microsoft research and development expense was 32,488 million USD and revenue was 281,724 million USD for fiscal 2025.",
+    "sources": [
+     "P9"
+    ]
+   },
+   {
+    "text": "AMD R&D as a share of revenue for fiscal 2025 is 23.36%.",
+    "sources": [
+     "C1"
+    ]
+   },
+   {
+    "text": "Adobe R&D as a share of revenue for fiscal 2025 is 18.07%.",
+    "sources": [
+     "C2"
+    ]
+   },
+   {
+    "text": "Microsoft R&D as a share of revenue for fiscal 2025 is 11.53%.",
+    "sources": [
+     "C3"
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "id": "P1",
+    "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm",
+    "kind": "table",
+    "text": "ITEM 8. FINANCIAL STATEMENTS AND SUPPLEMENTARY DATA\nAdvanced Micro Devices, Inc.\nConsolidated Statements of Operations\nYear Ended\nDecember 27, 2025 | December 28, 2024 | December 30, 2023\n(In millions, except per share amounts)\nNet revenue | $34,639 | $25,785 | $22,680\nCost of sales | 16,456 | 12,114 | 11,278\nAmortization of acquisition-related intangibles | 1,031 | 946 | 942\nTotal cost of sales | 17,487 | 13,060 | 12,220\nGross profit | 17,152 | 12,725 | 10,460\nResearch and development | 8,091 | 6,456 | 5,872\nMarketing, general and administrative | 4,144 | 2,735 | 2,318\nAmortization of acquisition-related intangibles | 1,223 | 1,448 | 1,869\nRestructuring charges | — | 186 | —\nTotal operating expenses | 13,458 | 10,825 | 10,059\nOperating income | 3,694 | 1,900 | 401\nInterest expense | (131) | (92) | (106)\nOther income (expense), net | 577 | 181 | 197\nIncome from continuing operations before income taxes and equity income | 4,140 | 1,989 | 492\nIncome tax provision (benefit) | (103) | 381 | (346)\nEquity income in investee | 26 | 33 | 16\nIncome from continuing operations, net of tax | 4,269 | 1,641 | 854\nIncome from discontinued operations, net of tax | 66 | — | —\nNet income | $4,335 | $1,641 | $854\nEarnings per share\nEarnings from continuing operations - basic | $2.63 | $1.01 | $0.53\nEarnings from discontinued operations - basic | 0.04 | — | —\nBasic earnings per share | $2.67 | $1.01 | $0.53\nEarnings from continuing operations - diluted | $2.61 | $1.00 | $0.53\nEarnings from discontinued operations - diluted | 0.04 | — | —\nDiluted earnings per share | $2.65 | $1.00 | $0.53\nShares used in per share calculation\nBasic | 1,624 | 1,620 | 1,614\nDiluted | 1,636 | 1,637 | 1,625",
+    "title": "AMD, fiscal 2025 report, Item 8, Consolidated Statements of Operations",
+    "period": "December 27, 2025"
+   },
+   {
+    "id": "P5",
+    "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/adbe-20251128.htm",
+    "kind": "table",
+    "text": "See accompanying Notes to Consolidated Financial Statements.\nADOBE INC.\nCONSOLIDATED STATEMENTS OF INCOME\n(In millions, except per share data)\nYears Ended\nNovember 28, 2025 | November 29, 2024 | December 1, 2023\nRevenue:\nSubscription | $22,904 | $20,521 | $18,284\nProduct | 325 | 386 | 460\nServices and other | 540 | 598 | 665\nTotal revenue | 23,769 | 21,505 | 19,409\nCost of revenue:\nSubscription | 2,027 | 1,799 | 1,822\nProduct | 23 | 25 | 29\nServices and other | 501 | 534 | 503\nTotal cost of revenue | 2,551 | 2,358 | 2,354\nGross profit | 21,218 | 19,147 | 17,055\nOperating expenses:\nResearch and development | 4,294 | 3,944 | 3,473\nSales and marketing | 6,488 | 5,764 | 5,351\nGeneral and administrative | 1,573 | 1,529 | 1,413\nAcquisition termination fee | — | 1,000 | —\nAmortization of intangibles | 157 | 169 | 168\nTotal operating expenses | 12,512 | 12,406 | 10,405\nOperating income | 8,706 | 6,741 | 6,650\nNon-operating income (expense):\nInterest expense | (263) | (169) | (113)\nInvestment gains (losses), net | 43 | 48 | 16\nOther income (expense), net | 248 | 311 | 246\nTotal non-operating income (expense), net | 28 | 190 | 149\nIncome before income taxes | 8,734 | 6,931 | 6,799\nProvision for income taxes | 1,604 | 1,371 | 1,371\nNet income | $7,130 | $5,560 | $5,428\nBasic net income per share | $16.73 | $12.43 | $11.87\nShares used to compute basic net income per share | 426 | 447 | 457\nDiluted net income per share | $16.70 | $12.36 | $11.82\nShares used to compute diluted net income per share | 427 | 450 | 459",
+    "title": "Adobe, fiscal 2025 report, Item 8, (In millions, except per share data)",
+    "period": "November 28, 2025"
+   },
+   {
+    "id": "P9",
+    "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+    "kind": "table",
+    "text": "Item 8\nITEM 8. FINANCIAL STATEMENTS AND SUPPLEMENTARY DATA\nINCOME STATEMENTS\n(In millions, except per share amounts)\nYear Ended June 30, | 2026 | 2025 | 2024\nRevenue:\nProduct | $64,696 | $63,946 | $64,773\nService and other | 267,143 | 217,778 | 180,349\nTotal revenue | 331,839 | 281,724 | 245,122\nCost of revenue:\nProduct | 12,098 | 13,501 | 15,272\nService and other | 94,276 | 74,330 | 58,842\nTotal cost of revenue | 106,374 | 87,831 | 74,114\nGross margin | 225,465 | 193,893 | 171,008\nResearch and development | 35,562 | 32,488 | 29,510\nSales and marketing | 26,710 | 25,654 | 24,456\nGeneral and administrative | 7,956 | 7,223 | 7,609\nOperating income | 155,237 | 128,528 | 109,433\nOther income (expense), net | 10,697 | (4,901) | (1,646)\nIncome before income taxes | 165,934 | 123,627 | 107,787\nProvision for income taxes | 32,185 | 21,795 | 19,651\nNet income | $133,749 | $101,832 | $88,136\nEarnings per share:\nBasic | $18.00 | $13.70 | $11.86\nDiluted | $17.95 | $13.64 | $11.80\nWeighted average shares outstanding:\nBasic | 7,429 | 7,433 | 7,431\nDiluted | 7,453 | 7,465 | 7,469",
+    "title": "Microsoft, fiscal 2026 report, Item 8, INCOME STATEMENTS",
+    "period": "June 30, 2026"
+   },
+   {
+    "id": "C1",
+    "url": null,
+    "kind": "calculation",
+    "text": "AMD R&D as share of revenue FY2025 = 23.36%\nrd / rev * 100\nrd = 8,091 (P1), rev = 34,639 (P1)",
+    "title": "AMD R&D as share of revenue FY2025",
+    "value": 23.358064609255464,
+    "sources": [
+     "P1"
+    ]
+   },
+   {
+    "id": "C2",
+    "url": null,
+    "kind": "calculation",
+    "text": "Adobe R&D as share of revenue FY2025 = 18.07%\nrd / rev * 100\nrd = 4,294 (P5), rev = 23,769 (P5)",
+    "title": "Adobe R&D as share of revenue FY2025",
+    "value": 18.06554756195044,
+    "sources": [
+     "P5"
+    ]
+   },
+   {
+    "id": "C3",
+    "url": null,
+    "kind": "calculation",
+    "text": "Microsoft R&D as share of revenue FY2025 = 11.53%\nrd / rev * 100\nrd = 32,488 (P9), rev = 281,724 (P9)",
+    "title": "Microsoft R&D as share of revenue FY2025",
+    "value": 11.531853871164687,
+    "sources": [
+     "P9"
+    ]
+   }
+  ],
+  "dropped_claims": 0,
+  "spans": [
+   {
+    "id": "50f04052c4fcafe4",
+    "parent": null,
+    "name": "question",
+    "at": 0.0,
+    "ms": 5527.8,
+    "attributes": {
+     "run": "c017d783d8904884a94685d341c0659f",
+     "model": "gemini-3.1-flash-lite"
+    }
+   },
+   {
+    "id": "770f8141c27eba4b",
+    "parent": "50f04052c4fcafe4",
+    "name": "guard",
+    "at": 2.2,
+    "ms": 0.0,
+    "attributes": {}
+   },
+   {
+    "id": "188f1797b4531585",
+    "parent": "50f04052c4fcafe4",
+    "name": "plan",
+    "at": 4.0,
+    "ms": 2041.4,
+    "attributes": {}
+   },
+   {
+    "id": "9835f1a3805e8814",
+    "parent": "188f1797b4531585",
+    "name": "model:plan",
+    "at": 4.8,
+    "ms": 2039.1,
+    "attributes": {
+     "model": "gemini-3.1-flash-lite",
+     "tokens.input": 1241,
+     "tokens.output": 338
+    }
+   },
+   {
+    "id": "20f5b6104a59c003",
+    "parent": "50f04052c4fcafe4",
+    "name": "find_passages",
+    "at": 2047.3,
+    "ms": 85.2,
+    "attributes": {}
+   },
+   {
+    "id": "f90423c2d00be519",
+    "parent": "50f04052c4fcafe4",
+    "name": "look_up_figures",
+    "at": 2047.5,
+    "ms": 15.8,
+    "attributes": {}
+   },
+   {
+    "id": "e315ef93a8c3d8bb",
+    "parent": "50f04052c4fcafe4",
+    "name": "check_evidence",
+    "at": 2134.6,
+    "ms": 1732.9,
+    "attributes": {}
+   },
+   {
+    "id": "88f39d2174972960",
+    "parent": "e315ef93a8c3d8bb",
+    "name": "model:check evidence",
+    "at": 2134.7,
+    "ms": 1731.3,
+    "attributes": {
+     "model": "gemini-3.1-flash-lite",
+     "tokens.input": 6372,
+     "tokens.output": 420
+    }
+   },
+   {
+    "id": "6c4d28117acd7dfd",
+    "parent": "50f04052c4fcafe4",
+    "name": "calculate",
+    "at": 3869.1,
+    "ms": 1.4,
+    "attributes": {}
+   },
+   {
+    "id": "000e4a3ad58183fc",
+    "parent": "50f04052c4fcafe4",
+    "name": "draft",
+    "at": 3872.8,
+    "ms": 1644.8,
+    "attributes": {}
+   },
+   {
+    "id": "19f6f83f9c38f897",
+    "parent": "000e4a3ad58183fc",
+    "name": "model:draft",
+    "at": 3872.8,
+    "ms": 1643.3,
+    "attributes": {
+     "model": "gemini-3.1-flash-lite",
+     "tokens.input": 6404,
+     "tokens.output": 428
+    }
+   },
+   {
+    "id": "af0a4370ab5ca78a",
+    "parent": "50f04052c4fcafe4",
+    "name": "verify",
+    "at": 5519.1,
+    "ms": 3.5,
+    "attributes": {}
+   }
+  ]
+ },
+ {
+  "id": "86995cf76aff440e8a4f22fb01e00ed6",
+  "question": "What supply chain risks does Apple describe in its latest report?",
+  "model": "gemini-3.1-flash-lite",
+  "status": "answered",
+  "usage": {
+   "cost": 0.002118,
+   "calls": 3,
+   "input_tokens": 5736,
+   "output_tokens": 456
+  },
+  "ms": 3873,
+  "value": null,
+  "answer": "Apple faces supply chain risks including industrial accidents, public health issues, and reliance on single or limited sources for key components. The company also contends with risks from natural disasters, cybersecurity threats, geopolitical or economic instability affecting partners, and the complexity of managing a large global supply chain.",
+  "claims": [
+   {
+    "text": "Apple's operations are subject to risks of industrial accidents at suppliers and contract manufacturers, which could cause business disruption and reputational harm.",
+    "sources": [
+     "P1"
+    ]
+   },
+   {
+    "text": "Major public health issues can disrupt the supply chain and cause delays in production ramps.",
+    "sources": [
+     "P1"
+    ]
+   },
+   {
+    "text": "Obtaining components from single or limited sources exposes Apple to significant supply and pricing risks, including industry-wide shortages.",
+    "sources": [
+     "P3"
+    ]
+   },
+   {
+    "text": "Supplier facilities are located in areas prone to natural disasters, and operations are subject to interruptions from events like fire, power shortages, and cybersecurity attacks.",
+    "sources": [
+     "P5"
+    ]
+   },
+   {
+    "text": "A large and complex global supply chain faces risks from adverse macroeconomic conditions that can lead to financial instability or insolvency among suppliers and partners.",
+    "sources": [
+     "P6"
+    ]
+   },
+   {
+    "text": "Changes or additions to the supply chain require significant time and resources and involve regulatory and operational uncertainties.",
+    "sources": [
+     "P2"
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "id": "P1",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+    "kind": "text",
+    "text": "The Company’s operations are also subject to the risks of industrial accidents at its suppliers and contract manufacturers. While the Company’s suppliers and contract manufacturers are required to maintain safe working environments and operations, an industrial accident could occur and could result in serious injuries or loss of life, disruption to the Company’s business, and harm to the Company’s reputation. Major public health issues, including pandemics, have adversely affected, and could in the future materially adversely affect, the Company due to their impact on the global economy and demand for consumer products; the imposition of protective public safety measures, such as stringent employee travel restrictions and limitations on freight services and the movement of products between regions; and disruptions in the Company’s operations, supply chain and sales and distribution channels, resulting in interruptions to the supply of current products and offering of existing services, and delays in production ramps of new products and development of new services.",
+    "title": "Apple, fiscal 2026 report, Item 1A, The Company’s operations and performance depend significantly on global and regional economic conditions.",
+    "period": "September 26, 2026"
+   },
+   {
+    "id": "P2",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+    "kind": "text",
+    "text": "Changes or additions to the Company’s supply chain require considerable time and resources and involve significant risks and uncertainties, including exposure to additional regulatory and operational risks. Any of the foregoing can materially adversely affect the Company’s business, reputation, results of operations, financial condition and stock price.\nApple Inc. | 2026 Form 10-K | 8\nFuture operating results depend upon the Company’s ability to obtain components, compute capacity and storage resources in sufficient quantities and on commercially reasonable terms.",
+    "title": "Apple, fiscal 2026 report, Item 1A, Business Risks",
+    "period": "September 26, 2026"
+   },
+   {
+    "id": "P3",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+    "kind": "text",
+    "text": "The Company currently obtains certain components from single or limited sources, which exposes it to significant supply and pricing risks. In addition, many components, including those that are available from multiple sources, are at times subject to industry-wide shortages and significant commodity pricing fluctuations. For example, the Company is experiencing supply constraints and rising costs driven by industry-wide supply-demand imbalances for key components, including advanced semiconductors, memory and storage. These constraints adversely affect the Company’s ability to obtain sufficient quantities of components and products on commercially reasonable terms, or at all. The Company expects these trends to intensify for memory and storage components. Actions, such as price increases, that have been and may in the future be taken by the Company may not effectively mitigate these negative impacts, and may also reduce demand for the Company’s products.",
+    "title": "Apple, fiscal 2026 report, Item 1A, Business Risks",
+    "period": "September 26, 2026"
+   },
+   {
+    "id": "P5",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+    "kind": "text",
+    "text": "Many of the Company’s operations, retail stores, data centers and other facilities, as well as critical business operations of the Company’s suppliers and contract manufacturers, are in locations prone to earthquakes and other natural disasters. Global climate change is resulting in certain types of natural disasters and extreme weather occurring more frequently or with more intense effects. In addition, the Company’s and its suppliers’ operations, retail stores, data centers and other facilities are subject to the risk of interruption by fire, power shortages, nuclear power plant accidents and other industrial accidents, terrorist attacks and other hostile acts, ransomware and other cybersecurity attacks, labor disputes, public health issues and other events beyond the Company’s control. Such events can make it difficult or impossible for the Company to manufacture and deliver products, create delays and inefficiencies in the Company’s supply and manufacturing chain, result in slowdowns and outages to the Company’s service offerings, increase costs, and negatively impact consumer spending and demand in affected areas.",
+    "title": "Apple, fiscal 2026 report, Item 1A, The Company’s operations and performance depend significantly on global and regional economic conditions.",
+    "period": "September 26, 2026"
+   },
+   {
+    "id": "P6",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+    "kind": "text",
+    "text": "Macroeconomic and Industry Risks\nThe Company’s operations and performance depend significantly on global and regional economic conditions.\nThe Company has international operations with sales outside the U.S. representing a majority of the Company’s total net sales. In addition, the Company’s global supply chain is large and complex and a majority of the Company’s supplier facilities, including manufacturing and assembly sites, are located outside the U.S.\nAdverse macroeconomic conditions, including slow growth or recession, high unemployment, inflation, tighter credit, higher interest rates, and currency fluctuations, can adversely impact consumer confidence and spending and materially adversely affect demand for the Company’s products and services. In addition, consumer confidence and spending can be materially adversely affected by changes in fiscal and monetary policy, financial market volatility, declines in income or asset values, and other economic factors.\nUncertainty about, or a decline in, global or regional economic conditions can also have a significant impact on the Company’s developers, suppliers, contract manufacturers, logistics providers, distributors, cellular network carriers and other channel partners. Potential outcomes include financial instability, inability to obtain credit, and insolvency.",
+    "title": "Apple, fiscal 2026 report, Item 1A, Macroeconomic and Industry Risks",
+    "period": "September 26, 2026"
+   }
+  ],
+  "dropped_claims": 0,
+  "spans": [
+   {
+    "id": "51c6054f4a9f2b7e",
+    "parent": null,
+    "name": "question",
+    "at": 0.0,
+    "ms": 3872.8,
+    "attributes": {
+     "run": "86995cf76aff440e8a4f22fb01e00ed6",
+     "model": "gemini-3.1-flash-lite"
+    }
+   },
+   {
+    "id": "967be14363cd86ab",
+    "parent": "51c6054f4a9f2b7e",
+    "name": "guard",
+    "at": 2.2,
+    "ms": 0.0,
+    "attributes": {}
+   },
+   {
+    "id": "8d7ba96ef564e6cc",
+    "parent": "51c6054f4a9f2b7e",
+    "name": "plan",
+    "at": 4.4,
+    "ms": 1125.5,
+    "attributes": {}
+   },
+   {
+    "id": "439297377957df9d",
+    "parent": "8d7ba96ef564e6cc",
+    "name": "model:plan",
+    "at": 5.5,
+    "ms": 1122.8,
+    "attributes": {
+     "model": "gemini-3.1-flash-lite",
+     "tokens.input": 1227,
+     "tokens.output": 87
+    }
+   },
+   {
+    "id": "9c2bf1f1f822f37a",
+    "parent": "51c6054f4a9f2b7e",
+    "name": "find_passages",
+    "at": 1132.0,
+    "ms": 24.1,
+    "attributes": {}
+   },
+   {
+    "id": "b7d7573a97a3db43",
+    "parent": "51c6054f4a9f2b7e",
+    "name": "look_up_figures",
+    "at": 1132.3,
+    "ms": 0.8,
+    "attributes": {}
+   },
+   {
+    "id": "30dac9ebdb9f31ae",
+    "parent": "51c6054f4a9f2b7e",
+    "name": "check_evidence",
+    "at": 1158.1,
+    "ms": 789.6,
+    "attributes": {}
+   },
+   {
+    "id": "1bb9c78e19c08ce8",
+    "parent": "30dac9ebdb9f31ae",
+    "name": "model:check evidence",
+    "at": 1158.2,
+    "ms": 788.0,
+    "attributes": {
+     "model": "gemini-3.1-flash-lite",
+     "tokens.input": 2349,
+     "tokens.output": 16
+    }
+   },
+   {
+    "id": "08a0bc1fc8e45207",
+    "parent": "51c6054f4a9f2b7e",
+    "name": "calculate",
+    "at": 1949.3,
+    "ms": 0.0,
+    "attributes": {}
+   },
+   {
+    "id": "086747e51f3c126e",
+    "parent": "51c6054f4a9f2b7e",
+    "name": "draft",
+    "at": 1951.9,
+    "ms": 1913.3,
+    "attributes": {}
+   },
+   {
+    "id": "4c990b1a9fbaf97f",
+    "parent": "086747e51f3c126e",
+    "name": "model:draft",
+    "at": 1952.0,
+    "ms": 1911.7,
+    "attributes": {
+     "model": "gemini-3.1-flash-lite",
+     "tokens.input": 2160,
+     "tokens.output": 353
+    }
+   },
+   {
+    "id": "2f1599f6cf12016a",
+    "parent": "51c6054f4a9f2b7e",
+    "name": "verify",
+    "at": 3866.8,
+    "ms": 0.9,
+    "attributes": {}
+   }
+  ]
+ },
+ {
+  "id": "b3288c68922d4decbbc5d95e75280446",
+  "question": "How many iPhones will Apple sell next year?",
+  "model": "gemini-3.1-flash-lite",
+  "status": "declined",
+  "usage": {
+   "cost": 0.000366,
+   "calls": 1,
+   "input_tokens": 1224,
+   "output_tokens": 40
+  },
+  "ms": 1729,
+  "value": null,
+  "answer": "I cannot provide predictions or forecasts for future sales, as annual reports contain historical financial data and not future projections.",
+  "claims": [],
+  "sources": [],
+  "dropped_claims": 0,
+  "spans": [
+   {
+    "id": "721b1a7a08a1f61f",
+    "parent": null,
+    "name": "question",
+    "at": 0.0,
+    "ms": 1728.3,
+    "attributes": {
+     "run": "b3288c68922d4decbbc5d95e75280446",
+     "model": "gemini-3.1-flash-lite"
+    }
+   },
+   {
+    "id": "1181ced8df0bc988",
+    "parent": "721b1a7a08a1f61f",
+    "name": "guard",
+    "at": 2.2,
+    "ms": 0.0,
+    "attributes": {}
+   },
+   {
+    "id": "1d8b4d1a791805d8",
+    "parent": "721b1a7a08a1f61f",
+    "name": "plan",
+    "at": 4.4,
+    "ms": 1720.2,
+    "attributes": {}
+   },
+   {
+    "id": "edbfbd1b2459f2de",
+    "parent": "1d8b4d1a791805d8",
+    "name": "model:plan",
+    "at": 5.3,
+    "ms": 1717.7,
+    "attributes": {
+     "model": "gemini-3.1-flash-lite",
+     "tokens.input": 1224,
+     "tokens.output": 40
+    }
+   }
+  ]
+ },
+ {
+  "id": "fc2e244accfc4e3885e2a8ded5026ad9",
+  "question": "How many people worked in AMD's Austin office at the end of fiscal 2022?",
+  "model": "gemini-3.1-flash-lite",
+  "status": "not_found",
+  "usage": {
+   "cost": 0.007101,
+   "calls": 5,
+   "input_tokens": 26233,
+   "output_tokens": 362
+  },
+  "ms": 5291,
+  "value": null,
+  "answer": "The provided sources do not state the number of employees working in AMD's Austin office at the end of fiscal 2022.",
+  "claims": [],
+  "sources": [],
+  "dropped_claims": 0,
+  "spans": [
+   {
+    "id": "1cf82035163fdcc8",
+    "parent": null,
+    "name": "question",
+    "at": 0.0,
+    "ms": 5290.2,
+    "attributes": {
+     "run": "fc2e244accfc4e3885e2a8ded5026ad9",
+     "model": "gemini-3.1-flash-lite"
+    }
+   },
+   {
+    "id": "00e9f981d33659d2",
+    "parent": "1cf82035163fdcc8",
+    "name": "guard",
+    "at": 2.8,
+    "ms": 0.0,
+    "attributes": {}
+   },
+   {
+    "id": "f0308711309afd0e",
+    "parent": "1cf82035163fdcc8",
+    "name": "plan",
+    "at": 4.9,
+    "ms": 1028.6,
+    "attributes": {}
+   },
+   {
+    "id": "8498ed19eadc666c",
+    "parent": "f0308711309afd0e",
+    "name": "model:plan",
+    "at": 5.8,
+    "ms": 1026.1,
+    "attributes": {
+     "model": "gemini-3.1-flash-lite",
+     "tokens.input": 1236,
+     "tokens.output": 79
+    }
+   },
+   {
+    "id": "16e4f05684763b83",
+    "parent": "1cf82035163fdcc8",
+    "name": "find_passages",
+    "at": 1035.6,
+    "ms": 34.0,
+    "attributes": {}
+   },
+   {
+    "id": "37adcdca710019c1",
+    "parent": "1cf82035163fdcc8",
+    "name": "look_up_figures",
+    "at": 1035.9,
+    "ms": 0.8,
+    "attributes": {}
+   },
+   {
+    "id": "7d954e11c53df1a6",
+    "parent": "1cf82035163fdcc8",
+    "name": "check_evidence",
+    "at": 1071.6,
+    "ms": 987.6,
+    "attributes": {}
+   },
+   {
+    "id": "65bf03122f0381aa",
+    "parent": "7d954e11c53df1a6",
+    "name": "model:check evidence",
+    "at": 1071.7,
+    "ms": 985.9,
+    "attributes": {
+     "model": "gemini-3.1-flash-lite",
+     "tokens.input": 4063,
+     "tokens.output": 78
+    }
+   },
+   {
+    "id": "4aeab3e58e669313",
+    "parent": "1cf82035163fdcc8",
+    "name": "search_again",
+    "at": 2060.8,
+    "ms": 25.4,
+    "attributes": {}
+   },
+   {
+    "id": "67cbd3e39288fcfb",
+    "parent": "1cf82035163fdcc8",
+    "name": "check_evidence",
+    "at": 2087.9,
+    "ms": 1086.4,
+    "attributes": {}
+   },
+   {
+    "id": "b391a2d63bac5861",
+    "parent": "67cbd3e39288fcfb",
+    "name": "model:check evidence",
+    "at": 2088.0,
+    "ms": 1085.0,
+    "attributes": {
+     "model": "gemini-3.1-flash-lite",
+     "tokens.input": 7041,
+     "tokens.output": 74
+    }
+   },
+   {
+    "id": "a0ba2e7709217de3",
+    "parent": "1cf82035163fdcc8",
+    "name": "search_again",
+    "at": 3176.0,
+    "ms": 21.8,
+    "attributes": {}
+   },
+   {
+    "id": "7890f1a3ed09d676",
+    "parent": "1cf82035163fdcc8",
+    "name": "check_evidence",
+    "at": 3199.6,
+    "ms": 1009.8,
+    "attributes": {}
+   },
+   {
+    "id": "079b346318cbeaac",
+    "parent": "7890f1a3ed09d676",
+    "name": "model:check evidence",
+    "at": 3199.7,
+    "ms": 1008.2,
+    "attributes": {
+     "model": "gemini-3.1-flash-lite",
+     "tokens.input": 7041,
+     "tokens.output": 74
+    }
+   },
+   {
+    "id": "c3440d57d326bfc4",
+    "parent": "1cf82035163fdcc8",
+    "name": "calculate",
+    "at": 4211.0,
+    "ms": 0.0,
+    "attributes": {}
+   },
+   {
+    "id": "0b395fdf65b8dc29",
+    "parent": "1cf82035163fdcc8",
+    "name": "draft",
+    "at": 4213.5,
+    "ms": 1069.9,
+    "attributes": {}
+   },
+   {
+    "id": "61ac853d79cf50f1",
+    "parent": "0b395fdf65b8dc29",
+    "name": "model:draft",
+    "at": 4213.5,
+    "ms": 1068.3,
+    "attributes": {
+     "model": "gemini-3.1-flash-lite",
+     "tokens.input": 6852,
+     "tokens.output": 57
+    }
+   },
+   {
+    "id": "76affab85aa856f1",
+    "parent": "1cf82035163fdcc8",
+    "name": "verify",
+    "at": 5284.9,
+    "ms": 0.0,
+    "attributes": {}
+   }
+  ]
+ }
+]
