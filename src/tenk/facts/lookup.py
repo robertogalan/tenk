@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 from pathlib import Path
 
@@ -42,3 +42,14 @@ def get_fact(
             earlier = tuple(dict.fromkeys(r[0] for r in rows[1:] if r[0] != value))
             return Fact(metric, concept, value, unit, period_end, accession, earlier)
     return None
+
+
+def year_ends(conn: psycopg.Connection, ticker: str) -> dict[int, date]:
+    """Fiscal year -> last day, from the periods the company reported. A year that ends in the first
+    week of January belongs to the year before."""
+    rows = conn.execute(
+        "SELECT f.end_date FROM facts f JOIN companies c USING (cik) "
+        "WHERE c.ticker = %s AND f.start_date IS NOT NULL GROUP BY 1 HAVING count(*) >= 10 ORDER BY count(*)",
+        (ticker,),
+    ).fetchall()
+    return {(r[0] - timedelta(days=7)).year: r[0] for r in rows}

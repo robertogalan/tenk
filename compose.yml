@@ -1,4 +1,4 @@
-# Local development database. Only this machine can reach it.
+# Everything runs on this computer, and only this computer can reach it.
 services:
   db:
     image: pgvector/pgvector:pg17
@@ -12,5 +12,23 @@ services:
       test: ["CMD-SHELL", "pg_isready -U tenk"]
       interval: 2s
       retries: 30
+
+  app:
+    build: .
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      TENK_DATABASE_URL: postgresql://tenk:tenk@db:5432/tenk
+    ports: ["127.0.0.1:8090:8090"]
+    volumes: ["data:/data"]
+    depends_on:
+      db: {condition: service_healthy}
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+
 volumes:
   db:
+  data:

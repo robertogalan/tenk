@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tenk: answers from annual reports</title>
+<link rel="icon" href="/web/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/web/styles.css">
+<script src="/web/app.js" type="module"></script>
+</head>
+<body>
+<header class="top">
+  <a class="name" href="#/">Tenk</a>
+  <nav aria-label="Sections">
+    <a href="#/">Ask</a>
+    <a href="#/figures">Figures</a>
+    <a href="#/search">Search</a>
+  </nav>
+  <button id="key-button" type="button" aria-expanded="false" aria-controls="key-panel">Model and key</button>
+</header>
+
+<section id="key-panel" class="key-panel" hidden aria-label="Model and key">
+  <label>Model <select id="model"></select></label>
+  <label id="key-field">API key <input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="Paste a key"></label>
+  <p id="key-note"></p>
+</section>
+
+<main id="view" tabindex="-1"></main>
+
+<footer class="foot">
+  <p id="loaded"></p>
+  <p>Data from SEC EDGAR. Not investment advice.</p>
+</footer>
+</body>
+</html>

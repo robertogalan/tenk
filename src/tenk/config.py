@@ -11,7 +11,7 @@ def _env_file() -> None:
         return
     for line in path.read_text().splitlines():
         key, sep, value = line.partition("=")
-        if sep and not key.lstrip().startswith("#"):
+        if sep and value.strip() and not key.lstrip().startswith("#"):
             os.environ.setdefault(key.strip(), value.strip().strip("\"'"))
 
 

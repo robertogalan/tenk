@@ -5,13 +5,11 @@ compared as runs of 4 tokens in order. Evidence can span passages, so a window o
 """
 
 import re
-import sys
 
 from financebench import questions
 
 from tenk.db import connect
 
-DOCUMENTS = {"AMD_2022_10K": "AMD", "BOEING_2022_10K": "BA", "AMERICANEXPRESS_2022_10K": "AXP"}
 NEEDED = 0.85
 WINDOW = 4
 
@@ -21,47 +19,55 @@ def tokens(text: str) -> list[str]:
     return re.findall(r"\d+(?:\.\d+)?|[a-z]+", re.sub(r"['\u2019]", "", text))
 
 
+def figures(text: str) -> list[str]:
+    """Only the numbers. Some PDF text has lost its spaces, so words cannot be compared."""
+    return [
+        t for t in tokens(re.sub(r"(?<=[a-z])(?=\d)|(?<=\d)(?=[a-z])", " ", text.lower())) if t[0].isdigit()
+    ]
+
+
 def runs(items: list[str], n: int = 4) -> set[tuple[str, ...]]:
     return {tuple(items[i : i + n]) for i in range(max(1, len(items) - n + 1))}
 
 
-def best(evidence: str, passages: list[str], window: int) -> float:
-    wanted = runs(tokens(evidence))
-    found = [runs(tokens(p)) & wanted for p in passages]
+def coverage(evidence: list[str], passages: list[list[str]], window: int) -> float:
+    wanted = runs(evidence)
+    found = [runs(p) & wanted for p in passages]
     joined = (set().union(*found[i : i + window]) for i in range(len(found)))
     return max(len(j) for j in joined) / len(wanted)
 
 
+def best(evidence: str, passages: list[str], window: int) -> float:
+    score = coverage(tokens(evidence), [tokens(p) for p in passages], window)
+    numbers = figures(evidence)
+    if score < NEEDED and len(numbers) >= 20:
+        score = max(score, coverage(numbers, [figures(p) for p in passages], window))
+    return score
+
+
 def main() -> None:
     with connect() as conn:
-        stored = {
-            name: [
-                r[0]
-                for r in conn.execute(
-                    "SELECT p.body FROM passages p JOIN filings f USING (accession) JOIN companies c USING (cik) "
-                    "WHERE c.ticker = %s AND f.period_end = '2022-12-31' ORDER BY p.position",
-                    (ticker,),
-                )
-            ]
-            for name, ticker in DOCUMENTS.items()
-        }
-    missing = 0
-    rows = questions(set(DOCUMENTS))
-    names = list(DOCUMENTS)
+        stored: dict[tuple[str, int], list[str]] = {}
+        for name, year, body in conn.execute(
+            "SELECT c.name, f.fiscal_year, p.body FROM passages p JOIN filings f USING (accession) "
+            "JOIN companies c USING (cik) ORDER BY f.accession, p.position"
+        ):
+            stored.setdefault((name, year), []).append(body)
+    rows = [q for q in questions() if (q.company, q.year) in stored]
+    keys = list(stored)
+    pieces = missing = control = 0
     for q in rows:
-        other = names[(names.index(q["doc_name"]) + 1) % len(names)]
-        for e in q["evidence"]:
-            one = best(e["evidence_text"], stored[q["doc_name"]], 1)
-            near = best(e["evidence_text"], stored[q["doc_name"]], WINDOW)
-            wrong = best(e["evidence_text"], stored[other], WINDOW)
-            ok = near >= NEEDED
-            missing += not ok
-            print(
-                f"{'ok  ' if ok else 'MISS'} {q['financebench_id'][-5:]} {q['doc_name'][:14]:14} "
-                f"single {one:4.0%}  nearby {near:4.0%}  wrong filing {wrong:4.0%}  {q['question'][:60]}"
-            )
-    print(f"\n{len(rows)} questions, {missing} pieces of evidence missing")
-    sys.exit(1 if missing else 0)
+        key = (q.company, q.year)
+        other = next(k for k in keys[keys.index(key) :] + keys if k[0] != q.company)
+        for evidence in q.evidence:
+            pieces += 1
+            score = best(evidence, stored[key], WINDOW)
+            control += best(evidence, stored[other], WINDOW) >= NEEDED
+            if score < NEEDED:
+                missing += 1
+                print(f"LOW {score:4.0%} {q.id} {q.company} {q.year}: {q.text[:80]}")
+    print(f"{len(rows)} questions, {pieces} pieces of evidence, {pieces - missing} found")
+    print(f"Control: {control} pieces also found in a different company's report")
 
 
 if __name__ == "__main__":

@@ -1,6 +1,7 @@
 """Downloads from SEC EDGAR: at most 5 requests a second, and every file is cached on disk."""
 
 import json
+import re
 import time
 from dataclasses import dataclass
 from datetime import date
@@ -8,6 +9,8 @@ from pathlib import Path
 from typing import Any
 
 import httpx
+from lxml import html
+from lxml.etree import _Element
 
 from tenk.config import DATA, user_agent
 
@@ -73,8 +76,27 @@ def find_filing(cik: int, period_end: str, refresh: bool = False) -> Filing:
     raise LookupError(f"No 10-K for CIK {cik} with fiscal year end {period_end}")
 
 
-def document(filing: Filing) -> bytes:
-    return fetch(filing.url, f"filings/{filing.accession}.htm")
+def documents(filing: Filing) -> list[tuple[str, bytes]]:
+    """The report, plus the annual report to shareholders when the financial statements are in there.
+
+    Some companies file their statements as exhibit 13 and only point to it from the 10-K.
+    """
+    folder, name = filing.url.rsplit("/", 1)
+    files = [(filing.url, fetch(filing.url, f"filings/{filing.accession}.htm"))]
+    index = fetch(f"{folder}/{filing.accession}-index.html", f"filings/{filing.accession}-index.html")
+    for row in html.fromstring(index).iter("tr"):
+        cells = [clean_cell(td) for td in row.findall("td")]
+        link = row.find(".//a")
+        if len(cells) > 3 and link is not None and re.match(r"EX-13(\D|$)", cells[3]):
+            exhibit = (link.get("href") or "").rsplit("/", 1)[-1]
+            if exhibit.endswith((".htm", ".html")) and exhibit != name:
+                url = f"{folder}/{exhibit}"
+                files.append((url, fetch(url, f"filings/{filing.accession}-{exhibit}")))
+    return files
+
+
+def clean_cell(cell: _Element) -> str:
+    return " ".join("".join(str(t) for t in cell.itertext()).split())
 
 
 def company_facts(cik: int, refresh: bool = False) -> dict[str, Any]:

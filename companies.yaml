@@ -1,4 +1,129 @@
-# Filings to load. A filing is identified by the last day of its fiscal year.
-- {ticker: AMD, name: AMD, cik: 2488, periods: ["2022-12-31"]}
-- {ticker: BA, name: Boeing, cik: 12927, periods: ["2022-12-31"]}
-- {ticker: AXP, name: American Express, cik: 4962, periods: ["2022-12-31"]}
+# Filings to load: fiscal year -> last day of that year. The latest report of each company is included.
+- ticker: MMM
+  name: 3M
+  cik: 66740
+  filings: {2018: "2018-12-31", 2022: "2022-12-31", 2025: "2025-12-31"}
+- ticker: AES
+  name: AES Corporation
+  cik: 874761
+  filings: {2022: "2022-12-31", 2025: "2025-12-31"}
+- ticker: AMD
+  name: AMD
+  cik: 2488
+  filings: {2015: "2015-12-26", 2022: "2022-12-31", 2025: "2025-12-27"}
+- ticker: ATVI
+  name: Activision Blizzard
+  cik: 718877
+  filings: {2019: "2019-12-31", 2022: "2022-12-31"}
+- ticker: ADBE
+  name: Adobe
+  cik: 796343
+  filings: {2015: "2015-11-27", 2016: "2016-12-02", 2017: "2017-12-01", 2022: "2022-12-02", 2025: "2025-11-28"}
+- ticker: AMZN
+  name: Amazon
+  cik: 1018724
+  filings: {2017: "2017-12-31", 2019: "2019-12-31", 2025: "2025-12-31"}
+- ticker: AMCR
+  name: Amcor
+  cik: 1748790
+  filings: {2020: "2020-06-30", 2023: "2023-06-30", 2026: "2026-06-30"}
+- ticker: AXP
+  name: American Express
+  cik: 4962
+  filings: {2022: "2022-12-31", 2025: "2025-12-31"}
+- ticker: AWK
+  name: American Water Works
+  cik: 1410636
+  filings: {2020: "2020-12-31", 2021: "2021-12-31", 2022: "2022-12-31", 2025: "2025-12-31"}
+- ticker: BBY
+  name: Best Buy
+  cik: 764478
+  filings: {2017: "2017-01-28", 2019: "2019-02-02", 2023: "2023-01-28", 2026: "2026-01-31"}
+- ticker: XYZ
+  name: Block
+  cik: 1512673
+  filings: {2016: "2016-12-31", 2020: "2020-12-31", 2025: "2025-12-31"}
+- ticker: BA
+  name: Boeing
+  cik: 12927
+  filings: {2018: "2018-12-31", 2022: "2022-12-31", 2025: "2025-12-31"}
+- ticker: CVS
+  name: CVS Health
+  cik: 64803
+  filings: {2018: "2018-12-31", 2022: "2022-12-31", 2025: "2025-12-31"}
+- ticker: KO
+  name: Coca-Cola
+  cik: 21344
+  filings: {2017: "2017-12-31", 2021: "2021-12-31", 2022: "2022-12-31", 2025: "2025-12-31"}
+- ticker: GLW
+  name: Corning
+  cik: 24741
+  filings: {2020: "2020-12-31", 2021: "2021-12-31", 2022: "2022-12-31", 2025: "2025-12-31"}
+- ticker: COST
+  name: Costco
+  cik: 909832
+  filings: {2021: "2021-08-29", 2026: "2026-08-30"}
+- ticker: GIS
+  name: General Mills
+  cik: 40704
+  filings: {2019: "2019-05-26", 2020: "2020-05-31", 2022: "2022-05-29", 2026: "2026-05-31"}
+- ticker: JPM
+  name: JPMorgan
+  cik: 19617
+  filings: {2022: "2022-12-31", 2025: "2025-12-31"}
+- ticker: JNJ
+  name: Johnson & Johnson
+  cik: 200406
+  filings: {2022: "2023-01-01", 2025: "2025-12-28"}
+- ticker: KHC
+  name: Kraft Heinz
+  cik: 1637459
+  filings: {2019: "2019-12-28", 2025: "2025-12-27"}
+- ticker: LMT
+  name: Lockheed Martin
+  cik: 936468
+  filings: {2020: "2020-12-31", 2021: "2021-12-31", 2022: "2022-12-31", 2025: "2025-12-31"}
+- ticker: MGM
+  name: MGM Resorts
+  cik: 789570
+  filings: {2018: "2018-12-31", 2020: "2020-12-31", 2022: "2022-12-31", 2025: "2025-12-31"}
+- ticker: MSFT
+  name: Microsoft
+  cik: 789019
+  filings: {2016: "2016-06-30", 2023: "2023-06-30", 2026: "2026-06-30"}
+- ticker: NFLX
+  name: Netflix
+  cik: 1065280
+  filings: {2015: "2015-12-31", 2017: "2017-12-31", 2025: "2025-12-31"}
+- ticker: NKE
+  name: Nike
+  cik: 320187
+  filings: {2018: "2018-05-31", 2019: "2019-05-31", 2021: "2021-05-31", 2023: "2023-05-31", 2026: "2026-05-31"}
+- ticker: PYPL
+  name: Paypal
+  cik: 1633917
+  filings: {2022: "2022-12-31", 2025: "2025-12-31"}
+- ticker: PEP
+  name: PepsiCo
+  cik: 77476
+  filings: {2021: "2021-12-25", 2022: "2022-12-31", 2025: "2025-12-27"}
+- ticker: PFE
+  name: Pfizer
+  cik: 78003
+  filings: {2021: "2021-12-31", 2025: "2025-12-31"}
+- ticker: ULTA
+  name: Ulta Beauty
+  cik: 1403568
+  filings: {2023: "2023-01-28", 2026: "2026-01-31"}
+- ticker: VZ
+  name: Verizon
+  cik: 732712
+  filings: {2021: "2021-12-31", 2022: "2022-12-31", 2025: "2025-12-31"}
+- ticker: WMT
+  name: Walmart
+  cik: 104169
+  filings: {2018: "2018-01-31", 2019: "2019-01-31", 2020: "2020-01-31", 2026: "2026-01-31"}
+- ticker: AAPL
+  name: Apple
+  cik: 320193
+  filings: {2026: "2026-09-26"}
