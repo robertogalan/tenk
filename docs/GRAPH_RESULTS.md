@@ -12,7 +12,7 @@ Question: does a graph of links between companies, people and firms answer bette
 | Search across | The same, plus the 20 best passages from the latest report of every company |
 | Graph | The same as released, plus links found by following relations, for example Kraft Heinz, customer, auditor |
 
-The links come from the latest report of each of the 32 companies. A model reads chosen passages and returns links such as "Boeing, auditor, Deloitte". Each link must quote words that are really in its passage. The result is 770 links in one Postgres table, followed with a recursive query. Building it cost $0.17.
+The links come from the latest report of each of the 32 companies. A model reads chosen passages and returns links such as "Boeing, auditor, Deloitte". Each link must quote words that are really in its passage. The result is 767 links in one Postgres table, followed with a recursive query. Building it cost $0.17.
 
 The 40 questions were [written and committed](../evals/graph_questions.yaml) before the graph was built: 20 that link companies and 20 ordinary ones. Code grades them.
 
