@@ -1,0 +1,46 @@
+# Written before the graph was built. References were read from the filings with plain text search.
+# Graded by code: every group in "expect" needs one of its words in the answer. For "companies", the answer
+# must name exactly these loaded companies ("allow" lists ones that may appear and do not count).
+links:
+  - {id: g01, question: "Which of the loaded companies are audited by Deloitte, according to their latest reports?", companies: [BA, BBY, MGM, MSFT]}
+  - {id: g02, question: "Which of the loaded companies are audited by KPMG, according to their latest reports?", companies: [ADBE, COST, GIS, PEP, PFE]}
+  - {id: g03, question: "Which audit firm do Boeing and Microsoft share?", expect: [[deloitte]]}
+  - {id: g04, question: "Do Coca-Cola and PepsiCo have the same auditor? Name the auditor of each.", expect: [[ernst], [kpmg]]}
+  - {id: g05, question: "Which audit firm do Nike and American Express share?", expect: [[pricewaterhouse, pwc]]}
+  - {id: g06, question: "Which loaded companies name Walmart as a major customer in their latest reports?", companies: [GIS, KHC, PEP], allow: [WMT]}
+  - {id: g07, question: "Which loaded companies name Nestle as a competitor in their latest reports?", companies: [KO, PEP]}
+  - {id: g08, question: "Which loaded companies name Walmart as a competitor in their latest reports?", companies: [COST, CVS], allow: [WMT]}
+  - {id: g09, question: "Which loaded companies name Amazon as a competitor in their latest reports?", companies: [COST, CVS], allow: [AMZN, NFLX]}
+  - {id: g10, question: "Which loaded company did the current chief executive of Verizon lead before?", expect: [[paypal]]}
+  - {id: g11, question: "Boeing's chief financial officer held the same job at another loaded company. Which one?", expect: [[lockheed]]}
+  - {id: g12, question: "Which loaded company has an executive who used to be chief information officer of a PepsiCo segment, and who is it?", expect: [[general mills], [montemayor]]}
+  - {id: g13, question: "Which executives of a loaded company sit on the board of another loaded company?", expect: [[narayen], [smith], [pfizer], [netflix]]}
+  - {id: g14, question: "Which loaded companies have an agreement or partnership with OpenAI?", companies: [AMD, MSFT]}
+  - {id: g15, question: "Which loaded company was bought by another loaded company, and who bought it?", expect: [[activision], [microsoft]]}
+  - {id: g16, question: "Which loaded companies own United Launch Alliance together?", companies: [BA, LMT]}
+  - {id: g17, question: "Who audits the company that Coca-Cola names as its primary competitor?", expect: [[kpmg]]}
+  - {id: g18, question: "Who audits the company that bought Activision Blizzard?", expect: [[deloitte]]}
+  - {id: g19, question: "Who audits the largest customer of Kraft Heinz?", expect: [[ernst]]}
+  - {id: g20, question: "What was the fiscal 2025 revenue of the company where Boeing's chief financial officer worked before?", number: 75048}
+
+ordinary:
+  - {id: o01, question: "What were Apple's total assets at the end of fiscal 2026?", number: 404548}
+  - {id: o02, question: "What was Microsoft's net income in fiscal 2025?", number: 101832}
+  - {id: o03, question: "What was Costco's total revenue in fiscal 2026?", number: 303154}
+  - {id: o04, question: "What was Nike's revenue in fiscal 2026?", number: 46398}
+  - {id: o05, question: "What was Coca-Cola's net income in 2025?", number: 13107}
+  - {id: o06, question: "What was Netflix's operating income in 2025?", number: 13326.603}
+  - {id: o07, question: "What was Verizon's total operating revenue in 2025?", number: 138191}
+  - {id: o08, question: "What was Adobe's revenue in fiscal 2025?", number: 23769}
+  - {id: o09, question: "What was Walmart's total revenue in fiscal 2026?", number: 713163}
+  - {id: o10, question: "What was Lockheed Martin's total sales figure for 2025?", number: 75048}
+  - {id: o11, question: "What share of General Mills' net sales came from Walmart in fiscal 2026?", number: 22}
+  - {id: o12, question: "What share of Kraft Heinz's net sales came from its largest customer in 2025?", number: 21}
+  - {id: o13, question: "About what share of PepsiCo's net revenue came from Walmart in 2025?", number: 14}
+  - {id: o14, question: "Which five suppliers made up about 55% of Best Buy's purchases in fiscal 2026?", expect: [[apple], [samsung], [hp], [lg], [sony]]}
+  - {id: o15, question: "How many gigawatts of GPUs does AMD's October 2025 agreement with OpenAI cover?", number: 6}
+  - {id: o16, question: "Who is Boeing's chief financial officer, according to its 2025 report?", expect: [[malave]]}
+  - {id: o17, question: "Since what year has KPMG been PepsiCo's auditor?", expect: [["1990"]]}
+  - {id: o18, question: "In what year did American Express's relationship with Costco in the United States end?", expect: [["2016"]]}
+  - {id: o19, question: "In what year did Microsoft's partnership with OpenAI begin?", expect: [["2019"]]}
+  - {id: o20, question: "Which companies does Verizon name as national wireless competitors in its 2025 report?", expect: [["at&t"], [t-mobile]]}
