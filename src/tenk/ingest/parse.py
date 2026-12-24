@@ -152,8 +152,8 @@ def _walk(node: _Element) -> Iterator[tuple[str, _Element]]:
 
 def parse(document: bytes) -> list[Block]:
     root = html.fromstring(document)
-    for node in root.xpath("//*[local-name()='header']"):
-        node.getparent().remove(node)
+    for node in [n for n in root.iter() if isinstance(n.tag, str) and n.tag.endswith("header")]:
+        node.drop_tree()  # type: ignore[attr-defined]  # machine-readable data that is not shown on the page
     body = root.find(".//body")
     if body is None:
         raise ValueError("document has no body")
