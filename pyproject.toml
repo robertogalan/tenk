@@ -1,0 +1,42 @@
+[project]
+name = "tenk"
+version = "0.1.0"
+description = "Ask questions about SEC annual reports and get answers you can check"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = [
+  "fastembed>=0.10",
+  "httpx>=0.28",
+  "lxml>=5",
+  "pgvector>=0.4",
+  "psycopg[binary]>=3.2",
+  "pyyaml>=6",
+]
+
+[project.scripts]
+tenk = "tenk.cli:main"
+
+[dependency-groups]
+dev = ["mypy", "pytest", "ruff", "types-pyyaml", "lxml-stubs"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tenk"]
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]  # the formatter handles code; long SQL strings stay on one line
+
+[tool.mypy]
+packages = ["tenk"]
+ignore_missing_imports = true
+check_untyped_defs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

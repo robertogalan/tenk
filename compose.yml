@@ -1,0 +1,16 @@
+# Local development database. Only this machine can reach it.
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: tenk
+      POSTGRES_PASSWORD: tenk
+      POSTGRES_DB: tenk
+    ports: ["127.0.0.1:5544:5432"]
+    volumes: ["db:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tenk"]
+      interval: 2s
+      retries: 30
+volumes:
+  db:

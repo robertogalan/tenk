@@ -1,0 +1,4 @@
+# Filings to load. A filing is identified by the last day of its fiscal year.
+- {ticker: AMD, name: AMD, cik: 2488, periods: ["2022-12-31"]}
+- {ticker: BA, name: Boeing, cik: 12927, periods: ["2022-12-31"]}
+- {ticker: AXP, name: American Express, cik: 4962, periods: ["2022-12-31"]}

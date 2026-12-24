@@ -1,0 +1,38 @@
+# Metric -> XBRL concepts, in order of preference. The first one a company reports for the period wins,
+# and the concept used is always returned with the figure. A metric with no match gives no answer.
+revenue:
+  # Totals first. For a lender, contract revenue is only the fee part of the total.
+  - RevenuesNetOfInterestExpense
+  - Revenues
+  - RevenueFromContractWithCustomerExcludingAssessedTax
+  - SalesRevenueNet
+cost_of_revenue: [CostOfRevenue, CostOfGoodsAndServicesSold]
+gross_profit: [GrossProfit]
+research_and_development:
+  - ResearchAndDevelopmentExpense
+  - ResearchAndDevelopmentExpenseExcludingAcquiredInProcessCost
+operating_income: [OperatingIncomeLoss]
+interest_expense: [InterestExpense, InterestAndDebtExpense]
+income_before_tax:
+  - IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments
+  - IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest
+income_tax: [IncomeTaxExpenseBenefit]
+net_income: [NetIncomeLoss]
+eps_diluted: [EarningsPerShareDiluted]
+cash:
+  - CashAndCashEquivalentsAtCarryingValue
+  - CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents
+receivables: [AccountsReceivableNetCurrent, ReceivablesNetCurrent]
+inventory: [InventoryNet, InventoryNetOfAllowancesCustomerAdvancesAndProgressBillings]
+current_assets: [AssetsCurrent]
+total_assets: [Assets]
+current_liabilities: [LiabilitiesCurrent]
+total_liabilities: [Liabilities]
+long_term_debt: [LongTermDebtNoncurrent, LongTermDebtAndCapitalLeaseObligations, LongTermDebt]
+equity: [StockholdersEquity]
+operating_cash_flow: [NetCashProvidedByUsedInOperatingActivities]
+investing_cash_flow: [NetCashProvidedByUsedInInvestingActivities]
+financing_cash_flow: [NetCashProvidedByUsedInFinancingActivities]
+capital_expenditure: [PaymentsToAcquirePropertyPlantAndEquipment, PaymentsToAcquireProductiveAssets]
+dividends_paid: [PaymentsOfDividends, PaymentsOfDividendsCommonStock]
+share_repurchases: [PaymentsForRepurchaseOfCommonStock]

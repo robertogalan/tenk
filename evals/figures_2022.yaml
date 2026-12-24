@@ -1,0 +1,21 @@
+# Read from the printed financial statements in each fiscal 2022 10-K, in millions (EPS in dollars).
+# null means the statements have no such line, so the lookup must give no answer.
+AMD:
+  {revenue: 23601, cost_of_revenue: 12998, gross_profit: 10603, research_and_development: 5005,
+   operating_income: 1264, interest_expense: 88, income_before_tax: 1184, income_tax: -122, net_income: 1320,
+   eps_diluted: 0.84, cash: 4835, receivables: 4126, inventory: 3771, current_assets: 15019,
+   total_assets: 67580, current_liabilities: 6369, total_liabilities: null, long_term_debt: 2467,
+   equity: 54750, operating_cash_flow: 3565, investing_cash_flow: 1999, capital_expenditure: 450}
+BA:
+  {revenue: 66608, cost_of_revenue: 63106, gross_profit: 3502, research_and_development: 2852,
+   operating_income: -3547, interest_expense: 2533, income_before_tax: -5022, income_tax: 31,
+   net_income: -4935, eps_diluted: -8.30, cash: 14614, receivables: 2517, inventory: 78151,
+   current_assets: 109523, total_assets: 137100, current_liabilities: 90052, total_liabilities: 152948,
+   long_term_debt: 51811, equity: -15883, operating_cash_flow: 3512, investing_cash_flow: 4370,
+   capital_expenditure: 1222}
+AXP:
+  {revenue: 52862, cost_of_revenue: null, gross_profit: null, operating_income: null, interest_expense: 2763,
+   income_before_tax: 9585, income_tax: 2071, net_income: 7514, eps_diluted: 9.85, cash: 33914,
+   inventory: null, current_assets: null, total_assets: 228354, current_liabilities: null,
+   total_liabilities: 203643, long_term_debt: 42573, equity: 24711, operating_cash_flow: 21079,
+   investing_cash_flow: -33689, capital_expenditure: 1855}
